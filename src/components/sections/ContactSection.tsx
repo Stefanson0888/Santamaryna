@@ -15,6 +15,7 @@ export default function ContactSection({ settings }: { settings: any }) {
     email: '',
     service: 'ai-images',
     message: '',
+    website: '',
   })
 
   const services = {
@@ -111,13 +112,23 @@ export default function ContactSection({ settings }: { settings: any }) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.website}
+                onChange={e => setForm(prev => ({ ...prev, website: e.target.value }))}
+                className="hidden"
+              />
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
                 {[
                   {
                     key: 'name',
                     en: 'Name',
                     ua: "Ім'я",
-                    placeholder: 'Your name',
+                    placeholder: lang === 'en' ? 'Your name' : 'Ваше ім’я',
                   },
                   {
                     key: 'email',

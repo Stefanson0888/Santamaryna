@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useLang } from '@/lib/lang'
 
 export default function Footer() {
@@ -7,10 +8,10 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   const links = [
-    { en: 'FAQ', ua: 'FAQ' },
-    { en: 'Terms', ua: 'Умови' },
-    { en: 'Privacy', ua: 'Приватність' },
-    { en: 'Payment Policy', ua: 'Оплата' },
+    { href: '/faq', en: 'FAQ', ua: 'FAQ' },
+    { href: '/terms', en: 'Terms', ua: 'Умови' },
+    { href: '/privacy', en: 'Privacy', ua: 'Приватність' },
+    { href: '/payment-policy', en: 'Payment Policy', ua: 'Оплата і повернення' },
   ]
 
   return (
@@ -25,13 +26,13 @@ export default function Footer() {
 
         <div className="flex flex-wrap justify-center gap-x-5 gap-y-3">
           {links.map(link => (
-            <a
+            <Link
               key={link.en}
-              href="#"
+              href={link.href}
               className="text-[0.65rem] tracking-[0.12em] uppercase text-[#C8C2B8]/50 no-underline transition-colors hover:text-[#F8F5F0]"
             >
               {lang === 'en' ? link.en : link.ua}
-            </a>
+            </Link>
           ))}
         </div>
 
