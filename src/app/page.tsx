@@ -1,17 +1,10 @@
 import SiteShell from '@/components/SiteShell'
-import HeroSection from '@/components/sections/HeroSection'
-import { getSiteSettings } from '@/lib/queries'
+import HomeDoors from '@/components/HomeDoors'
 
-export const revalidate = 60
-
-export default async function HomePage() {
-  const settings = await getSiteSettings().catch(() => null)
-
+export default function HomePage() {
   return (
     <SiteShell>
-      <main>
-        <HeroSection settings={settings} />
-      </main>
+      <HomeDoors />
     </SiteShell>
   )
 }

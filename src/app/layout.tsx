@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'SantaMaryna — AI Visual Artist',
-  description: 'AI-generated images, videos, and ad content for brands that demand something extraordinary.',
+  title: 'SantaMaryna — AI Creative Studio',
+  description: 'AI creative studio: video, visuals, websites and automation for business — and personalized gifts for the people you love.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
