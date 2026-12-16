@@ -46,3 +46,12 @@ html { scroll-behavior: smooth; }
 .animate-fade-up-1 { animation: fadeUp 0.6s 0.1s ease both; }
 .animate-fade-up-2 { animation: fadeUp 0.6s 0.2s ease both; }
 .animate-fade-up-3 { animation: fadeUp 0.6s 0.3s ease both; }
+
+/* Шрифт для листівок (перегляд у браузері) */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-500-italic.woff') format('woff');
+}
