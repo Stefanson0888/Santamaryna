@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'SantaMaryna — AI Visual Artist',
-  description: 'AI-generated images, videos, and ad content for brands that demand something extraordinary.',
+  title: 'SantaMaryna — AI Creative Studio',
+  description: 'AI creative studio: video, visuals, websites and automation for business — and personalized gifts for the people you love.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -12,9 +12,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
       </head>
-      <body className="bg-[#FDFCFA] text-[#1A1814] font-light antialiased" style={{ fontFamily: "'Jost', sans-serif" }}>
+      <body className="bg-warm-white text-charcoal font-sans font-light antialiased">
         {children}
       </body>
     </html>

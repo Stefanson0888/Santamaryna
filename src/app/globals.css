@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Палітра «нічний синій». Значення — RGB без коми. */
+:root {
+  --charcoal: 14 20 34;      /* #0E1422 темно-синій */
+  --warm-white: 248 249 252; /* #F8F9FC */
+  --cream: 238 241 250;      /* #EEF1FA */
+  --mid: 91 100 120;         /* #5B6478 */
+  --light: 195 200 214;      /* #C3C8D6 */
+  --accent: 92 108 240;      /* #5C6CF0 */
+  --accent-light: 215 220 255;
+  --bright: 140 155 255;     /* #8C9BFF — акцент на темному */
+}
+
+/* Розділ «Подарунки» — світло-фіолетовий */
+.theme-gifts {
+  --charcoal: 34 26 61;      /* #221A3D */
+  --warm-white: 251 250 254;
+  --cream: 243 240 251;      /* #F3F0FB */
+  --mid: 100 92 128;
+  --accent: 107 85 201;      /* #6B55C9 */
+  --accent-light: 226 218 250;
+}
+
+.theme-dark { --accent: 140 155 255; }
+
+.font-display { letter-spacing: -0.025em; }
+
 html { scroll-behavior: smooth; }
 
 .section-label {

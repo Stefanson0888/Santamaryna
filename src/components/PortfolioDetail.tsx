@@ -27,11 +27,11 @@ export default function PortfolioDetail({ item }: { item: any }) {
     t(item, 'description', lang) || t(item, 'shortDesc', lang)
 
   return (
-    <main className="bg-[#FDFCFA] pt-[72px]">
+    <main className="bg-warm-white pt-[72px]">
       <section className="px-5 pb-8 pt-10 sm:px-8 sm:pb-12 sm:pt-16 lg:px-12 lg:pb-16 lg:pt-24">
         <Link
           href="/portfolio"
-          className="mb-8 inline-block text-[0.65rem] tracking-[0.15em] uppercase text-[#6B6560] no-underline"
+          className="mb-8 inline-block text-[0.65rem] tracking-[0.15em] uppercase text-mid no-underline"
         >
           ← {lang === 'en' ? 'Portfolio' : 'Портфоліо'}
         </Link>
@@ -43,14 +43,14 @@ export default function PortfolioDetail({ item }: { item: any }) {
             </div>
 
             <h1
-              className="mb-6 text-[3rem] font-light leading-[0.98] text-[#1A1814] sm:text-[4rem] lg:text-[5rem]"
-              style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              className="mb-6 text-[3rem] font-light leading-[0.98] text-charcoal sm:text-[4rem] lg:text-[5rem]"
+              
             >
               {t(item, 'title', lang)}
             </h1>
 
             {description && (
-              <p className="max-w-2xl whitespace-pre-line text-[0.92rem] leading-[1.9] text-[#6B6560]">
+              <p className="max-w-2xl whitespace-pre-line text-[0.92rem] leading-[1.9] text-mid">
                 {description}
               </p>
             )}
@@ -59,10 +59,10 @@ export default function PortfolioDetail({ item }: { item: any }) {
           <div className="flex flex-col gap-6 border-t border-black/[0.08] pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             {item.year && (
               <div>
-                <div className="mb-2 text-[0.62rem] tracking-[0.16em] uppercase text-[#B8976A]">
+                <div className="mb-2 text-[0.62rem] tracking-[0.16em] uppercase text-accent">
                   {lang === 'en' ? 'Year' : 'Рік'}
                 </div>
-                <div className="text-[0.85rem] text-[#1A1814]">
+                <div className="text-[0.85rem] text-charcoal">
                   {item.year}
                 </div>
               </div>
@@ -70,7 +70,7 @@ export default function PortfolioDetail({ item }: { item: any }) {
 
             {item.tools?.length > 0 && (
               <div>
-                <div className="mb-2 text-[0.62rem] tracking-[0.16em] uppercase text-[#B8976A]">
+                <div className="mb-2 text-[0.62rem] tracking-[0.16em] uppercase text-accent">
                   {lang === 'en' ? 'Tools' : 'Інструменти'}
                 </div>
 
@@ -78,7 +78,7 @@ export default function PortfolioDetail({ item }: { item: any }) {
                   {item.tools.map((tool: string) => (
                     <span
                       key={tool}
-                      className="border border-black/10 px-3 py-1.5 text-[0.68rem] tracking-[0.08em] text-[#6B6560]"
+                      className="border border-black/10 px-3 py-1.5 text-[0.68rem] tracking-[0.08em] text-mid"
                     >
                       {tool}
                     </span>
@@ -91,7 +91,7 @@ export default function PortfolioDetail({ item }: { item: any }) {
       </section>
 
       {item.image && (
-        <section className="relative mx-5 h-[420px] overflow-hidden bg-[#F1ECE5] sm:mx-8 sm:h-[600px] lg:mx-12 lg:h-[78vh]">
+        <section className="relative mx-5 h-[420px] overflow-hidden bg-cream sm:mx-8 sm:h-[600px] lg:mx-12 lg:h-[78vh]">
           <Image
             src={urlFor(item.image).width(1800).url()}
             alt={item.image.alt || t(item, 'title', lang)}
@@ -108,7 +108,7 @@ export default function PortfolioDetail({ item }: { item: any }) {
           {item.gallery.map((image: any, index: number) => (
             <div
               key={index}
-              className={`relative h-[380px] overflow-hidden bg-[#F1ECE5] sm:h-[500px] ${
+              className={`relative h-[380px] overflow-hidden bg-cream sm:h-[500px] ${
                 index % 3 === 0 ? 'sm:col-span-2 lg:h-[720px]' : ''
               }`}
             >

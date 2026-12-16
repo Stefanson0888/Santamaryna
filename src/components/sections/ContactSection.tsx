@@ -15,6 +15,7 @@ export default function ContactSection({ settings }: { settings: any }) {
     email: '',
     service: 'ai-images',
     message: '',
+    website: '',
   })
 
   const services = {
@@ -54,12 +55,12 @@ export default function ContactSection({ settings }: { settings: any }) {
 
   return (
     <section className="grid grid-cols-1 pt-[72px] lg:min-h-[calc(100vh-72px)] lg:grid-cols-2">
-      <div className="bg-charcoal px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
+      <div className="theme-dark bg-charcoal px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
         <div className="section-label" style={{ color: 'var(--accent)' }}>
           {lang === 'en' ? 'Get in touch' : "Зв'яжіться"}
         </div>
 
-        <h1 className="font-cormorant mb-5 text-[2.8rem] font-light leading-[1.05] text-cream sm:text-[3.2rem]">
+        <h1 className="font-display mb-5 text-[2.8rem] font-light leading-[1.05] text-cream sm:text-[3.2rem]">
           {lang === 'en' ? (
             <>
               Let's create{' '}
@@ -111,13 +112,23 @@ export default function ContactSection({ settings }: { settings: any }) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={form.website}
+                onChange={e => setForm(prev => ({ ...prev, website: e.target.value }))}
+                className="hidden"
+              />
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
                 {[
                   {
                     key: 'name',
                     en: 'Name',
                     ua: "Ім'я",
-                    placeholder: 'Your name',
+                    placeholder: lang === 'en' ? 'Your name' : 'Ваше ім’я',
                   },
                   {
                     key: 'email',
@@ -199,15 +210,15 @@ export default function ContactSection({ settings }: { settings: any }) {
               {status === 'error' && (
                 <p className="text-[0.78rem] text-red-500">
                   {lang === 'en'
-                    ? 'Something went wrong. Please try again.'
-                    : 'Щось пішло не так. Спробуйте ще раз.'}
+                    ? `Something went wrong. Please email us directly: ${email}`
+                    : `Щось пішло не так. Напишіть нам напряму: ${email}`}
                 </p>
               )}
 
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full bg-charcoal py-3.5 font-jost text-[0.72rem] tracking-[0.18em] uppercase text-warm-white transition-colors hover:bg-accent disabled:opacity-50"
+                className="w-full bg-charcoal py-3.5 font-sans text-[0.72rem] tracking-[0.18em] uppercase text-warm-white transition-colors hover:bg-accent disabled:opacity-50"
               >
                 {status === 'sending'
                   ? lang === 'en'

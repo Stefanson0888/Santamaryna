@@ -47,12 +47,12 @@ export default function ServicesSection({ services }: { services: any[] }) {
   const list = services?.length > 0 ? services : fallback
 
   return (
-    <section className="bg-charcoal px-5 pb-16 pt-28 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24 lg:pt-32">
+    <section className="theme-dark bg-charcoal px-5 pb-16 pt-28 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24 lg:pt-32">
       <div className="section-label" style={{ color: 'var(--accent)' }}>
         {lang === 'en' ? 'What I offer' : 'Що я пропоную'}
       </div>
 
-      <h1 className="font-cormorant text-[2.8rem] font-light leading-[1.05] text-cream sm:text-[3.2rem] lg:text-[3.6rem]">
+      <h1 className="font-display text-[2.8rem] font-light leading-[1.05] text-cream sm:text-[3.2rem] lg:text-[3.6rem]">
         {lang === 'en' ? (
           <>
             Services for <em className="text-accent not-italic">bold</em> brands
@@ -70,11 +70,11 @@ export default function ServicesSection({ services }: { services: any[] }) {
             key={s._id}
             className="border border-white/[0.06] p-6 transition-colors hover:bg-white/[0.03] sm:p-8 lg:p-10"
           >
-            <div className="font-cormorant mb-5 text-[2.6rem] font-light leading-none text-white/[0.08] lg:mb-6 lg:text-[3rem]">
+            <div className="font-display mb-5 text-[2.6rem] font-light leading-none text-white/[0.08] lg:mb-6 lg:text-[3rem]">
               {String(i + 1).padStart(2, '0')}
             </div>
 
-            <div className="font-cormorant mb-3 text-[1.45rem] text-cream">
+            <div className="font-display mb-3 text-[1.45rem] text-cream">
               {t(s, 'title', lang)}
             </div>
 
