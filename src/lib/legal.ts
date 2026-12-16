@@ -15,20 +15,22 @@ export const UPDATED = '15.12.2026'
 export type Block = { h?: string; p?: string[]; list?: string[] }
 export type LegalDoc = { title: string; intro?: string; blocks: Block[] }
 
-const sellerUa = [
+const filled = (l: string[]) => l.filter(x => !x.includes('['))
+
+const sellerUa = filled([
   `Продавець: ${SELLER.nameUa}`,
   `РНОКПП: ${SELLER.taxId}`,
   `Адреса: ${SELLER.addressUa}`,
   `Телефон: ${SELLER.phone}`,
   `Email: ${SELLER.email}`,
-]
-const sellerEn = [
+])
+const sellerEn = filled([
   `Seller: ${SELLER.nameEn}`,
   `Tax ID: ${SELLER.taxId}`,
   `Address: ${SELLER.addressEn}`,
   `Phone: ${SELLER.phone}`,
   `Email: ${SELLER.email}`,
-]
+])
 
 export const TERMS: Record<'en' | 'ua', LegalDoc> = {
   ua: {

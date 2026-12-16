@@ -210,8 +210,8 @@ export default function ContactSection({ settings }: { settings: any }) {
               {status === 'error' && (
                 <p className="text-[0.78rem] text-red-500">
                   {lang === 'en'
-                    ? 'Something went wrong. Please try again.'
-                    : 'Щось пішло не так. Спробуйте ще раз.'}
+                    ? `Something went wrong. Please email us directly: ${email}`
+                    : `Щось пішло не так. Напишіть нам напряму: ${email}`}
                 </p>
               )}
 
