@@ -7,6 +7,7 @@ const nextConfig = {
     // Шрифти для листівок мають потрапити на сервер Vercel разом з кодом
     outputFileTracingIncludes: {
       '/api/card': ['./src/assets/fonts/**'],
+      '/api/cards/image/[ref]': ['./src/assets/fonts/**'],
     },
   },
 }

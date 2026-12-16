@@ -49,7 +49,7 @@ export const TERMS: Record<'en' | 'ua', LegalDoc> = {
       {
         h: '3. Замовлення та оплата',
         list: [
-          'Відео-привітання оформлюються на сайті та оплачуються онлайн через платіжний сервіс WayForPay.',
+          'Відео-привітання та персональні листівки оформлюються на сайті та оплачуються онлайн через платіжний сервіс WayForPay.',
           'Інші послуги (проєктні роботи) оплачуються за рахунком після погодження завдання.',
           'Договір вважається укладеним з моменту оплати.',
         ],
@@ -57,6 +57,7 @@ export const TERMS: Record<'en' | 'ua', LegalDoc> = {
       {
         h: '4. Виконання',
         list: [
+          'Персональна листівка стає доступною для завантаження одразу після підтвердження оплати, на сторінці замовлення.',
           'Відео-привітання зазвичай готове протягом години, максимум — 24 години з моменту оплати. Посилання на завантаження надсилається на email, вказаний при замовленні.',
           'Строки проєктних робіт погоджуються індивідуально.',
           'Клієнт відповідає за правильність наданих даних (імена, фото, тексти, email).',
@@ -104,7 +105,7 @@ export const TERMS: Record<'en' | 'ua', LegalDoc> = {
       {
         h: '3. Orders & payment',
         list: [
-          'Video greetings are ordered on the website and paid online via WayForPay.',
+          'Video greetings and personalized cards are ordered on the website and paid online via WayForPay.',
           'Other (project) services are paid by invoice after the brief is agreed.',
           'The agreement is concluded at the moment of payment.',
         ],
@@ -112,6 +113,7 @@ export const TERMS: Record<'en' | 'ua', LegalDoc> = {
       {
         h: '4. Delivery',
         list: [
+          'A personalized card is available for download right after the payment is confirmed, on the order page.',
           'A video greeting is usually ready within an hour, and no later than 24 hours after payment. A download link is sent to the email given at checkout.',
           'Project timelines are agreed individually.',
           'The client is responsible for the accuracy of the data provided (names, photos, texts, email).',
@@ -226,15 +228,16 @@ export const PAYMENT: Record<'en' | 'ua', LegalDoc> = {
       {
         h: 'Отримання результату',
         p: [
-          'Послуги цифрові, фізична доставка відсутня. Відео-привітання надходить на email у вигляді посилання для завантаження — зазвичай протягом години, не пізніше ніж за 24 години.',
+          'Послуги цифрові, фізична доставка відсутня. Персональна листівка доступна для завантаження одразу після оплати на сторінці замовлення (посилання діє 30 днів). Відео-привітання надходить на email у вигляді посилання для завантаження — зазвичай протягом години, не пізніше ніж за 24 години.',
         ],
       },
       {
         h: 'Повернення коштів',
         list: [
           'Повне повернення, якщо замовлення не виконано протягом 24 годин або ми відмовились його виконувати.',
+          'Якщо листівка не відкривається або не завантажується після оплати — напишіть нам, і ми надішлемо її вручну або повернемо кошти.',
           'Якщо у готовому відео є технічна помилка або помилка з нашої вини (неправильне ім’я тощо) — безкоштовно переробимо, а якщо це неможливо, повернемо кошти.',
-          'Після отримання якісно виконаного персоналізованого відео кошти не повертаються, оскільки воно створене індивідуально для вас.',
+          'Після отримання якісно виконаного персоналізованого відео чи листівки кошти не повертаються, оскільки вони створені індивідуально для вас. Текст листівки ви бачите і перевіряєте до оплати.',
           'Щоб подати запит, напишіть на email нижче протягом 14 днів з моменту оплати, вказавши номер замовлення.',
           'Кошти повертаються на ту саму картку протягом 3–10 банківських днів.',
         ],
@@ -256,15 +259,16 @@ export const PAYMENT: Record<'en' | 'ua', LegalDoc> = {
       {
         h: 'Delivery',
         p: [
-          'All services are digital; nothing is shipped. A video greeting arrives by email as a download link — usually within an hour, and no later than 24 hours.',
+          'All services are digital; nothing is shipped. A personalized card is available for download right after payment on the order page (the link works for 30 days). A video greeting arrives by email as a download link — usually within an hour, and no later than 24 hours.',
         ],
       },
       {
         h: 'Refunds',
         list: [
           'Full refund if the order is not delivered within 24 hours or we decline it.',
+          'If a card does not open or download after payment, write to us and we will send it manually or refund you.',
           'If the finished video has a technical defect or an error on our side (wrong name etc.), we redo it for free, or refund if that is not possible.',
-          'Once a correctly made personalized video has been delivered, it cannot be refunded, as it was created individually for you.',
+          'Once a correctly made personalized video or card has been delivered, it cannot be refunded, as it was created individually for you. You see and check the card text before paying.',
           'To request a refund, email us within 14 days of payment and include your order number.',
           'Refunds go back to the same card within 3–10 banking days.',
         ],
@@ -277,6 +281,7 @@ export const PAYMENT: Record<'en' | 'ua', LegalDoc> = {
 export const FAQ: Record<'en' | 'ua', { q: string; a: string }[]> = {
   ua: [
     { q: 'Що робить студія SantaMaryna?', a: 'AI-візуали та відео для брендів, рекламні кампанії, сайти, таргет і SEO, а також персоналізовані відео-привітання.' },
+    { q: 'Як отримати листівку після оплати?', a: 'Одразу після оплати відкриється сторінка з вашою листівкою та кнопкою «Завантажити». Збережіть сторінку — посилання працює 30 днів.' },
     { q: 'Як швидко буде готове відео-привітання?', a: 'Зазвичай протягом години після оплати, максимум — 24 години. Посилання прийде на ваш email.' },
     { q: 'Які фото завантажувати?', a: 'Чіткі фото обличчя при доброму освітленні, без сильних фільтрів. Одне-три фото цілком достатньо.' },
     { q: 'Як оплатити?', a: 'Через WayForPay — карткою, Apple Pay або Google Pay. Для проєктів — за рахунком.' },
@@ -286,6 +291,7 @@ export const FAQ: Record<'en' | 'ua', { q: string; a: string }[]> = {
   ],
   en: [
     { q: 'What does SantaMaryna do?', a: 'AI visuals and video for brands, ad campaigns, websites, targeting and SEO — plus personalized video greetings.' },
+    { q: 'How do I get my card after payment?', a: 'Right after payment you’ll see a page with your card and a Download button. Save the page — the link works for 30 days.' },
     { q: 'How fast is a video greeting ready?', a: 'Usually within an hour after payment, and no later than 24 hours. The link arrives by email.' },
     { q: 'Which photos should I upload?', a: 'Clear, well-lit face photos without heavy filters. One to three photos are enough.' },
     { q: 'How do I pay?', a: 'Via WayForPay — card, Apple Pay or Google Pay. Projects are paid by invoice.' },

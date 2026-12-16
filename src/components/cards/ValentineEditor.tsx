@@ -37,7 +37,9 @@ export default function ValentineEditor() {
   const [customWish, setCustomWish] = useState('')
   const [photo, setPhoto] = useState<string | undefined>()
   const [photoError, setPhotoError] = useState('')
-  const [notice, setNotice] = useState(false)
+  const [email, setEmail] = useState('')
+  const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
 
   const wish = wishIdx === -1 ? customWish : WISHES[lang][wishIdx]
   const data = clean({ design, lang, to, from, wish, photo })
@@ -52,6 +54,57 @@ export default function ValentineEditor() {
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+
+  async function pay() {
+    setErr('')
+    if (!data.to) {
+      setErr(en ? 'Enter a name for the card' : 'Впишіть звертання для листівки')
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErr(en ? 'Enter a valid email — we’ll send the receipt there' : 'Впишіть коректний email — туди прийде чек')
+      return
+    }
+    if (design === 'photo' && !photo) {
+      setErr(en ? 'Upload a photo or choose another design' : 'Завантажте фото або оберіть інший дизайн')
+      return
+    }
+    setBusy(true)
+    try {
+      const r = await fetch('/api/cards/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ card: data, email: email.trim() }),
+      })
+      const j = await r.json()
+      if (!r.ok) throw new Error(j.error || 'error')
+      // Відправляємо клієнта на захищену сторінку оплати WayForPay
+      const form = document.createElement('form')
+      form.method = 'POST'
+      form.action = j.action
+      form.acceptCharset = 'utf-8'
+      for (const [k, v] of Object.entries(j.fields as Record<string, string | number>)) {
+        const i = document.createElement('input')
+        i.type = 'hidden'
+        i.name = k
+        i.value = String(v)
+        form.appendChild(i)
+      }
+      document.body.appendChild(form)
+      form.submit()
+    } catch (e) {
+      setBusy(false)
+      setErr(
+        (e as Error).message === 'not_configured'
+          ? en
+            ? 'Online payment is launching very soon. Meanwhile, write to us and we’ll make your card by hand.'
+            : 'Онлайн-оплата запрацює зовсім скоро. А поки напишіть нам — зробимо листівку вручну.'
+          : en
+            ? 'Something went wrong. Please try again or write to us.'
+            : 'Щось пішло не так. Спробуйте ще раз або напишіть нам.',
+      )
+    }
+  }
 
   async function onPhoto(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -158,21 +211,21 @@ export default function ValentineEditor() {
           )}
 
           <div className="border-t border-black/[0.08] pt-7">
+            <label className={label} htmlFor="email">{en ? 'Your email (for the receipt)' : 'Ваш email (для чека)'}</label>
+            <input id="email" type="email" className={`${input} mb-4`} value={email} onChange={e => setEmail(e.target.value)} placeholder="name@gmail.com" />
             <button
               type="button"
-              onClick={() => setNotice(true)}
-              className="w-full bg-charcoal px-7 py-4 text-[0.74rem] uppercase tracking-[0.18em] text-warm-white transition-colors hover:bg-accent"
+              onClick={pay}
+              disabled={busy}
+              className="w-full bg-charcoal px-7 py-4 text-[0.74rem] uppercase tracking-[0.18em] text-warm-white transition-colors hover:bg-accent disabled:opacity-60"
             >
-              {en ? `Order — $${CARD_PRICE.usd}` : `Замовити — ${CARD_PRICE.uah} ₴`}
+              {busy ? (en ? 'Opening payment…' : 'Відкриваємо оплату…') : en ? `Pay ${CARD_PRICE.uah} UAH` : `Оплатити ${CARD_PRICE.uah} ₴`}
             </button>
-            {notice && (
-              <p className="mt-3 text-[0.84rem] leading-[1.6] text-mid">
-                {en
-                  ? 'Online payment is launching very soon. Meanwhile, write to us and we’ll make your card by hand.'
-                  : 'Онлайн-оплата запрацює зовсім скоро. А поки напишіть нам — зробимо листівку вручну.'}{' '}
-                <Link href="/contact" className="text-accent">{en ? 'Contact us →' : 'Написати →'}</Link>
-              </p>
-            )}
+            {err && <p className="mt-3 text-[0.84rem] leading-[1.6] text-red-700">{err}{' '}<Link href="/contact" className="text-accent">{en ? 'Contact us →' : 'Написати →'}</Link></p>}
+            <p className="mt-4 text-[0.75rem] leading-[1.6] text-mid">
+              {en ? 'Secure payment via WayForPay: card, Apple Pay, Google Pay. By paying you accept the ' : 'Безпечна оплата через WayForPay: картка, Apple Pay, Google Pay. Оплачуючи, ви погоджуєтесь з '}
+              <Link href="/terms" className="text-accent">{en ? 'terms' : 'умовами'}</Link>.
+            </p>
           </div>
         </div>
 

@@ -1,0 +1,100 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { useLang } from '@/lib/lang'
+import { CARD_H, CARD_W } from '@/lib/cards'
+
+type St = 'loading' | 'pending' | 'paid' | 'declined' | 'refunded' | 'not_found'
+
+export default function OrderResult({ orderRef }: { orderRef: string }) {
+  const { lang } = useLang()
+  const en = lang === 'en'
+  const [status, setStatus] = useState<St>('loading')
+  const [tries, setTries] = useState(0)
+
+  useEffect(() => {
+    let stop = false
+    let n = 0
+    async function poll() {
+      try {
+        const r = await fetch(`/api/cards/order/${orderRef}`, { cache: 'no-store' })
+        const j = await r.json()
+        if (stop) return
+        setStatus(j.status)
+        n++
+        setTries(n)
+        if (j.status === 'pending' && n < 40) setTimeout(poll, 3000)
+      } catch {
+        if (!stop && n < 40) setTimeout(poll, 3000)
+      }
+    }
+    poll()
+    return () => {
+      stop = true
+    }
+  }, [orderRef])
+
+  const img = `/api/cards/image/${orderRef}`
+
+  return (
+    <main className="theme-gifts min-h-screen bg-cream px-5 pb-24 pt-[120px] sm:px-8 lg:px-12 lg:pt-[140px]">
+      <div className="mx-auto max-w-xl text-center">
+        {status === 'paid' ? (
+          <>
+            <div className="section-label justify-center">{en ? 'Paid' : 'Оплачено'}</div>
+            <h1 className="font-display mb-4 text-[2.4rem] font-light leading-[1.05] text-charcoal">
+              {en ? 'Your card is ready' : 'Ваша листівка готова'}
+            </h1>
+            <p className="mb-8 text-[0.9rem] leading-[1.7] text-mid">
+              {en
+                ? 'Download it and send it to your loved one. Save this page — the link works for 30 days.'
+                : 'Завантажте її та надішліть коханій людині. Збережіть цю сторінку — посилання працює 30 днів.'}
+            </p>
+            <div className="mx-auto mb-8 w-full max-w-[420px] shadow-[0_24px_60px_rgba(34,26,61,0.18)]" style={{ aspectRatio: `${CARD_W} / ${CARD_H}` }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={img} alt={en ? 'Your card' : 'Ваша листівка'} className="h-full w-full" />
+            </div>
+            <a href={`${img}?download=1`} className="inline-flex items-center bg-charcoal px-8 py-4 text-[0.74rem] uppercase tracking-[0.18em] text-warm-white no-underline transition-colors hover:bg-accent">
+              {en ? 'Download PNG' : 'Завантажити PNG'}
+            </a>
+            <p className="mt-6 text-[0.8rem] text-mid">
+              {en ? 'On a phone: open the image, then press and hold to save it.' : 'На телефоні: відкрийте картинку, затисніть її пальцем і збережіть.'}
+            </p>
+          </>
+        ) : status === 'declined' ? (
+          <>
+            <h1 className="font-display mb-4 text-[2.2rem] font-light text-charcoal">{en ? 'Payment didn’t go through' : 'Оплата не пройшла'}</h1>
+            <p className="mb-8 text-[0.9rem] leading-[1.7] text-mid">
+              {en ? 'No money was charged. You can try again.' : 'Кошти не списано. Можна спробувати ще раз.'}
+            </p>
+            <Link href="/gifts/valentine" className="inline-flex bg-charcoal px-8 py-4 text-[0.74rem] uppercase tracking-[0.18em] text-warm-white no-underline">
+              {en ? 'Back to the card' : 'Повернутися до листівки'}
+            </Link>
+          </>
+        ) : status === 'not_found' ? (
+          <h1 className="font-display text-[2rem] font-light text-charcoal">{en ? 'Order not found' : 'Замовлення не знайдено'}</h1>
+        ) : status === 'refunded' ? (
+          <h1 className="font-display text-[2rem] font-light text-charcoal">{en ? 'This order was refunded' : 'Кошти за це замовлення повернуто'}</h1>
+        ) : (
+          <>
+            <div className="mx-auto mb-6 h-10 w-10 animate-spin rounded-full border-2 border-accent/30 border-t-accent" />
+            <h1 className="font-display mb-3 text-[2rem] font-light text-charcoal">{en ? 'Confirming payment…' : 'Підтверджуємо оплату…'}</h1>
+            <p className="text-[0.9rem] leading-[1.7] text-mid">
+              {tries >= 40
+                ? en
+                  ? 'This is taking longer than usual. Refresh the page in a minute, or write to us.'
+                  : 'Це триває довше, ніж зазвичай. Оновіть сторінку за хвилину або напишіть нам.'
+                : en
+                  ? 'Usually it takes a few seconds.'
+                  : 'Зазвичай це кілька секунд.'}
+            </p>
+          </>
+        )}
+        <p className="mt-10 text-[0.72rem] uppercase tracking-[0.14em] text-mid/70">
+          {en ? 'Order' : 'Замовлення'} {orderRef}
+        </p>
+      </div>
+    </main>
+  )
+}

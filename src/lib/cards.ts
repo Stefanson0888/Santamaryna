@@ -1,6 +1,7 @@
 // Налаштування листівок. Ціну й тексти можна міняти тут.
 
-export const CARD_PRICE = { uah: 99, usd: 3 }
+// Ціна в гривнях — саме цю суму списує WayForPay
+export const CARD_PRICE = { uah: 99 }
 
 export type CardDesign = 'rose' | 'photo' | 'night'
 export type CardLang = 'ua' | 'en'
