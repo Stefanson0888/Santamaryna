@@ -48,7 +48,7 @@ export default function PortfolioSection({ items }: { items: any[] }) {
   const display = filtered.length > 0 ? filtered : Array(5).fill(null)
 
   return (
-    <section className="bg-[#FDFCFA] px-5 pb-16 pt-28 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24 lg:pt-32">
+    <section className="bg-warm-white px-5 pb-16 pt-28 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24 lg:pt-32">
       <div className="mb-8 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="section-label">
@@ -56,8 +56,8 @@ export default function PortfolioSection({ items }: { items: any[] }) {
           </div>
 
           <h1
-            className="text-[2.8rem] font-light leading-none text-[#1A1814] sm:text-[3.3rem]"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+            className="text-[2.8rem] font-light leading-none text-charcoal sm:text-[3.3rem]"
+            
           >
             {lang === 'en' ? 'Portfolio' : 'Портфоліо'}
           </h1>
@@ -70,8 +70,8 @@ export default function PortfolioSection({ items }: { items: any[] }) {
               onClick={() => setActive(cat)}
               className={`cursor-pointer px-3 py-2 text-[0.65rem] tracking-[0.12em] uppercase sm:px-4 ${
                 active === cat
-                  ? 'border border-[#1A1814] text-[#1A1814]'
-                  : 'border border-black/10 text-[#6B6560]'
+                  ? 'border border-charcoal text-charcoal'
+                  : 'border border-black/10 text-mid'
               } bg-transparent`}
             >
               {labels[cat] || cat}
@@ -84,7 +84,7 @@ export default function PortfolioSection({ items }: { items: any[] }) {
         {display.map((item, i) => (
           <div
             key={item?._id || i}
-            className={`relative h-[360px] overflow-hidden bg-[#F8F5F0] sm:h-[400px] lg:h-auto ${
+            className={`relative h-[360px] overflow-hidden bg-cream sm:h-[400px] lg:h-auto ${
               desktopSpans[i % desktopSpans.length]
             } ${i < 2 ? 'lg:min-h-[400px]' : 'lg:min-h-[280px]'}`}
           >
@@ -108,18 +108,18 @@ export default function PortfolioSection({ items }: { items: any[] }) {
                 className="flex h-full min-h-[320px] w-full flex-col items-center justify-center gap-2 sm:min-h-[340px]"
                 style={{
                   background:
-                    'linear-gradient(135deg,#EDE7DF 0%,#D8CFBF 100%)',
+                    'linear-gradient(135deg,#E6EAF5 0%,#CBD2E6 100%)',
                 }}
               >
-                <span className="border border-[#E8D9C0] bg-white/50 px-3 py-1 text-[0.58rem] tracking-[0.2em] uppercase text-[#B8976A]">
+                <span className="border border-accent-light bg-white/50 px-3 py-1 text-[0.58rem] tracking-[0.2em] uppercase text-accent">
                   {item
                     ? CAT_EN[item.category] || item.category
                     : 'Portfolio'}
                 </span>
 
                 <span
-                  className="text-[1.1rem] italic text-[#6B6560]"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className="text-[1.1rem] italic text-mid"
+                  
                 >
                   {item ? t(item, 'title', lang) : 'your work here'}
                 </span>

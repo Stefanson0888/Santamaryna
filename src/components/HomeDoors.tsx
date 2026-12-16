@@ -12,11 +12,11 @@ export default function HomeDoors() {
       {/* Business */}
       <Link
         href="/business"
-        className="group relative flex flex-col justify-end overflow-hidden bg-charcoal px-6 py-16 no-underline sm:px-10 lg:px-14 lg:py-20"
+        className="theme-dark group relative flex flex-col justify-end overflow-hidden bg-charcoal px-6 py-16 no-underline sm:px-10 lg:px-14 lg:py-20"
       >
         <div className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-accent/10 blur-3xl transition-transform duration-700 group-hover:scale-110" />
         <div className="section-label animate-fade-up">{en ? 'For business' : 'Для бізнесу'}</div>
-        <h1 className="font-cormorant animate-fade-up-1 mb-5 text-[3rem] font-light leading-[0.95] text-cream sm:text-[4rem] lg:text-[4.6rem]">
+        <h1 className="font-display animate-fade-up-1 mb-5 text-[3rem] font-light leading-[0.95] text-cream sm:text-[4rem] lg:text-[4.6rem]">
           Create. Build.
           <br />
           <em className="text-accent not-italic">Automate.</em>
@@ -34,11 +34,11 @@ export default function HomeDoors() {
       {/* Gifts */}
       <Link
         href="/gifts"
-        className="group relative flex flex-col justify-end overflow-hidden bg-cream px-6 py-16 no-underline sm:px-10 lg:px-14 lg:py-20"
+        className="theme-gifts group relative flex flex-col justify-end overflow-hidden bg-cream px-6 py-16 no-underline sm:px-10 lg:px-14 lg:py-20"
       >
         <div className="pointer-events-none absolute -left-24 -top-24 h-[420px] w-[420px] rounded-full bg-accent-light blur-3xl transition-transform duration-700 group-hover:scale-110" />
         <div className="section-label animate-fade-up relative">{en ? 'For you & loved ones' : 'Для себе і близьких'}</div>
-        <h2 className="font-cormorant animate-fade-up-1 relative mb-5 text-[3rem] font-light leading-[0.95] text-charcoal sm:text-[4rem] lg:text-[4.6rem]">
+        <h2 className="font-display animate-fade-up-1 relative mb-5 text-[3rem] font-light leading-[0.95] text-charcoal sm:text-[4rem] lg:text-[4.6rem]">
           {en ? (
             <>
               Personal

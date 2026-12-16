@@ -55,12 +55,12 @@ export default function ContactSection({ settings }: { settings: any }) {
 
   return (
     <section className="grid grid-cols-1 pt-[72px] lg:min-h-[calc(100vh-72px)] lg:grid-cols-2">
-      <div className="bg-charcoal px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
+      <div className="theme-dark bg-charcoal px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-24">
         <div className="section-label" style={{ color: 'var(--accent)' }}>
           {lang === 'en' ? 'Get in touch' : "Зв'яжіться"}
         </div>
 
-        <h1 className="font-cormorant mb-5 text-[2.8rem] font-light leading-[1.05] text-cream sm:text-[3.2rem]">
+        <h1 className="font-display mb-5 text-[2.8rem] font-light leading-[1.05] text-cream sm:text-[3.2rem]">
           {lang === 'en' ? (
             <>
               Let's create{' '}
@@ -218,7 +218,7 @@ export default function ContactSection({ settings }: { settings: any }) {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full bg-charcoal py-3.5 font-jost text-[0.72rem] tracking-[0.18em] uppercase text-warm-white transition-colors hover:bg-accent disabled:opacity-50"
+                className="w-full bg-charcoal py-3.5 font-sans text-[0.72rem] tracking-[0.18em] uppercase text-warm-white transition-colors hover:bg-accent disabled:opacity-50"
               >
                 {status === 'sending'
                   ? lang === 'en'

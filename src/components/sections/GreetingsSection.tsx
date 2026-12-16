@@ -24,7 +24,7 @@ export default function GreetingsSection({
       price: 29,
       currency: '$',
       badge: 'Most Popular',
-      thumbColor: 'linear-gradient(135deg, #E8D9C0 0%, #D4C0A0 100%)',
+      thumbColor: 'linear-gradient(135deg, #E2DAFA 0%, #C7B8F2 100%)',
     },
     {
       _id: '2',
@@ -37,7 +37,7 @@ export default function GreetingsSection({
         'Зустрічайте Новий рік з персоналізованим кінематографічним відео.',
       price: 34,
       currency: '$',
-      thumbColor: 'linear-gradient(135deg, #D4E8D0 0%, #B4CEB0 100%)',
+      thumbColor: 'linear-gradient(135deg, #DCE4FB 0%, #B9C6F2 100%)',
     },
     {
       _id: '3',
@@ -50,7 +50,7 @@ export default function GreetingsSection({
         'Тепла кінематографічна різдвяна магія — з персоналізованими іменами та фото.',
       price: 34,
       currency: '$',
-      thumbColor: 'linear-gradient(135deg, #D4D8E8 0%, #B4B8D0 100%)',
+      thumbColor: 'linear-gradient(135deg, #F2DDF0 0%, #DDB9DA 100%)',
     },
   ]
 
@@ -99,13 +99,13 @@ export default function GreetingsSection({
 
   return (
     <>
-      <section className="bg-cream px-5 pb-16 pt-28 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24 lg:pt-32">
+      <section className="theme-gifts bg-cream px-5 pb-16 pt-28 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24 lg:pt-32">
         <div className="mb-10 lg:mb-14">
           <div className="section-label">
             {lang === 'en' ? 'A personal touch' : 'Особистий дотик'}
           </div>
 
-          <h1 className="font-cormorant mb-4 text-[2.8rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
+          <h1 className="font-display mb-4 text-[2.8rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
             {lang === 'en' ? (
               <>
                 Personalized{' '}
@@ -137,7 +137,7 @@ export default function GreetingsSection({
                 style={{
                   background:
                     g.thumbColor ||
-                    'linear-gradient(135deg,#E8D9C0,#D4C0A0)',
+                    'linear-gradient(135deg,#E2DAFA,#C7B8F2)',
                 }}
               >
                 {g.badge && (
@@ -154,7 +154,7 @@ export default function GreetingsSection({
               </div>
 
               <div className="p-5 sm:p-6">
-                <div className="font-cormorant mb-1 text-[1.3rem] text-charcoal">
+                <div className="font-display mb-1 text-[1.3rem] text-charcoal">
                   {t(g, 'title', lang)}
                 </div>
 
@@ -163,15 +163,15 @@ export default function GreetingsSection({
                 </div>
 
                 <div className="flex flex-col gap-4 border-t border-black/[0.06] pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="font-cormorant text-[1.5rem] text-charcoal">
+                  <div className="font-display text-[1.5rem] text-charcoal">
                     {g.currency || '$'}
                     {g.price}{' '}
-                    <span className="font-jost text-[0.72rem] text-mid">
+                    <span className="font-sans text-[0.72rem] text-mid">
                       / video
                     </span>
                   </div>
 
-                  <button className="w-full bg-charcoal px-4 py-2.5 font-jost text-[0.65rem] tracking-[0.15em] uppercase text-warm-white transition-colors hover:bg-accent sm:w-auto">
+                  <button className="w-full bg-charcoal px-4 py-2.5 font-sans text-[0.65rem] tracking-[0.15em] uppercase text-warm-white transition-colors hover:bg-accent sm:w-auto">
                     {lang === 'en' ? 'Order →' : 'Замовити →'}
                   </button>
                 </div>
@@ -181,7 +181,7 @@ export default function GreetingsSection({
         </div>
       </section>
 
-      <section className="bg-accent-light px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
+      <section className="theme-gifts bg-accent-light px-5 py-12 sm:px-8 lg:px-12 lg:py-14">
         <div className="mb-8 text-[0.65rem] tracking-[0.2em] uppercase text-accent">
           {lang === 'en' ? 'How it works' : 'Як це працює'}
         </div>
@@ -189,7 +189,7 @@ export default function GreetingsSection({
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {stepList.slice(0, 4).map((s, i) => (
             <div key={s._id}>
-              <div className="font-cormorant mb-2 text-[2.5rem] font-light leading-none text-accent">
+              <div className="font-display mb-2 text-[2.5rem] font-light leading-none text-accent">
                 {String(i + 1).padStart(2, '0')}
               </div>
 

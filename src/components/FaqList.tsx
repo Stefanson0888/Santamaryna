@@ -11,7 +11,7 @@ export default function FaqList() {
     <main className="bg-warm-white px-5 pb-20 pt-[120px] sm:px-8 lg:px-12">
       <div className="mx-auto max-w-3xl">
         <div className="section-label">FAQ</div>
-        <h1 className="font-cormorant mb-10 text-[2.6rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
+        <h1 className="font-display mb-10 text-[2.6rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
           {lang === 'en' ? 'Frequently asked questions' : 'Часті запитання'}
         </h1>
 

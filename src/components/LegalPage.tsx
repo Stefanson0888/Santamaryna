@@ -11,7 +11,7 @@ export default function LegalPage({ doc }: { doc: Record<'en' | 'ua', LegalDoc> 
     <main className="bg-warm-white px-5 pb-20 pt-[120px] sm:px-8 lg:px-12">
       <div className="mx-auto max-w-3xl">
         <div className="section-label">SantaMaryna</div>
-        <h1 className="font-cormorant mb-4 text-[2.6rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
+        <h1 className="font-display mb-4 text-[2.6rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
           {d.title}
         </h1>
         <p className="mb-10 text-[0.72rem] tracking-[0.1em] uppercase text-mid/70">
@@ -22,7 +22,7 @@ export default function LegalPage({ doc }: { doc: Record<'en' | 'ua', LegalDoc> 
         {d.blocks.map((b, i) => (
           <section key={i} className="mb-9">
             {b.h && (
-              <h2 className="font-cormorant mb-3 text-[1.5rem] text-charcoal">{b.h}</h2>
+              <h2 className="font-display mb-3 text-[1.5rem] text-charcoal">{b.h}</h2>
             )}
             {b.p?.map((p, j) => (
               <p key={j} className="mb-3 text-[0.9rem] leading-[1.85] text-mid">{p}</p>

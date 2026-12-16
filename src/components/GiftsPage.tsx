@@ -14,7 +14,7 @@ const PRODUCTS: { title: L; desc: L; price: L; href?: string; soon?: boolean; bg
     },
     price: { en: 'from $29', ua: 'від $29' },
     href: '/video-greetings',
-    bg: 'linear-gradient(135deg,#E8D9C0 0%,#D4C0A0 100%)',
+    bg: 'linear-gradient(135deg,#E2DAFA 0%,#C7B8F2 100%)',
     icon: '▶',
   },
   {
@@ -25,7 +25,7 @@ const PRODUCTS: { title: L; desc: L; price: L; href?: string; soon?: boolean; bg
     },
     price: { en: 'Coming soon', ua: 'Скоро' },
     soon: true,
-    bg: 'linear-gradient(135deg,#D4E8D0 0%,#B4CEB0 100%)',
+    bg: 'linear-gradient(135deg,#DCE4FB 0%,#B9C6F2 100%)',
     icon: '✦',
   },
   {
@@ -36,7 +36,7 @@ const PRODUCTS: { title: L; desc: L; price: L; href?: string; soon?: boolean; bg
     },
     price: { en: 'Coming soon', ua: 'Скоро' },
     soon: true,
-    bg: 'linear-gradient(135deg,#D4D8E8 0%,#B4B8D0 100%)',
+    bg: 'linear-gradient(135deg,#F2DDF0 0%,#DDB9DA 100%)',
     icon: '+',
   },
 ]
@@ -47,9 +47,9 @@ export default function GiftsPage() {
   const en = lang === 'en'
 
   return (
-    <main className="bg-cream px-5 pb-24 pt-[140px] sm:px-8 lg:px-12 lg:pt-[170px]">
+    <main className="theme-gifts bg-cream px-5 pb-24 pt-[140px] sm:px-8 lg:px-12 lg:pt-[170px]">
       <div className="section-label">{en ? 'For you & loved ones' : 'Для себе і близьких'}</div>
-      <h1 className="font-cormorant mb-5 text-[3rem] font-light leading-[1] text-charcoal sm:text-[4rem]">
+      <h1 className="font-display mb-5 text-[3rem] font-light leading-[1] text-charcoal sm:text-[4rem]">
         {en ? (
           <>Gifts that feel <em className="text-accent not-italic">personal</em></>
         ) : (
@@ -70,10 +70,10 @@ export default function GiftsPage() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-white/20">{p.icon}</span>
               </div>
               <div className="p-6">
-                <h2 className="font-cormorant mb-2 text-[1.6rem] text-charcoal">{tx(p.title)}</h2>
+                <h2 className="font-display mb-2 text-[1.6rem] text-charcoal">{tx(p.title)}</h2>
                 <p className="mb-6 text-[0.84rem] leading-[1.75] text-mid">{tx(p.desc)}</p>
                 <div className="flex items-center justify-between border-t border-black/[0.06] pt-4">
-                  <span className="font-cormorant text-[1.3rem] text-charcoal">{tx(p.price)}</span>
+                  <span className="font-display text-[1.3rem] text-charcoal">{tx(p.price)}</span>
                   {!p.soon && (
                     <span className="text-[0.7rem] uppercase tracking-[0.16em] text-accent">{en ? 'Choose →' : 'Обрати →'}</span>
                   )}

@@ -76,9 +76,9 @@ export default function BusinessPage() {
   return (
     <main>
       {/* Hero */}
-      <section className="bg-charcoal px-5 pb-20 pt-[150px] sm:px-8 lg:px-12 lg:pb-28 lg:pt-[190px]">
+      <section className="theme-dark bg-charcoal px-5 pb-20 pt-[150px] sm:px-8 lg:px-12 lg:pb-28 lg:pt-[190px]">
         <div className="section-label">{en ? 'AI Creative Studio' : 'AI Креативна студія'}</div>
-        <h1 className="font-cormorant mb-6 max-w-4xl text-[3.2rem] font-light leading-[0.95] text-cream sm:text-[4.4rem] lg:text-[5.6rem]">
+        <h1 className="font-display mb-6 max-w-4xl text-[3.2rem] font-light leading-[0.95] text-cream sm:text-[4.4rem] lg:text-[5.6rem]">
           Create. Build. <em className="text-accent not-italic">Automate.</em>
         </h1>
         <p className="mb-10 max-w-xl text-[0.95rem] leading-[1.85] text-white/60">
@@ -99,14 +99,14 @@ export default function BusinessPage() {
       {/* Directions */}
       <section className="bg-warm-white px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
         <div className="section-label">{en ? 'What we do' : 'Що ми робимо'}</div>
-        <h2 className="font-cormorant mb-14 text-[2.6rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
+        <h2 className="font-display mb-14 text-[2.6rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
           {en ? 'Three directions, one team' : 'Три напрями, одна команда'}
         </h2>
         <div className="grid grid-cols-1 gap-px bg-black/[0.08] lg:grid-cols-3">
           {DIRECTIONS.map(d => (
             <div key={d.key} className="bg-warm-white p-7 lg:p-10">
-              <div className="font-cormorant mb-6 text-[1rem] text-accent">{d.key}</div>
-              <h3 className="font-cormorant mb-3 text-[2rem] font-light text-charcoal">{tx(d.title)}</h3>
+              <div className="font-display mb-6 text-[1rem] text-accent">{d.key}</div>
+              <h3 className="font-display mb-3 text-[2rem] font-light text-charcoal">{tx(d.title)}</h3>
               <p className="mb-7 text-[0.86rem] leading-[1.8] text-mid">{tx(d.desc)}</p>
               <ul className="m-0 list-none space-y-3 border-t border-black/[0.08] p-0 pt-6">
                 {d.items.map(i => (
@@ -122,7 +122,7 @@ export default function BusinessPage() {
       <section className="grid grid-cols-1 bg-cream lg:grid-cols-[1.2fr_1fr]">
         <div className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
           <div className="section-label">{en ? 'Industry focus' : 'Галузевий фокус'}</div>
-          <h2 className="font-cormorant mb-6 text-[2.6rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
+          <h2 className="font-display mb-6 text-[2.6rem] font-light leading-[1.05] text-charcoal sm:text-[3.2rem]">
             {en ? (
               <>AI content for <em className="text-accent not-italic">law firms</em></>
             ) : (
@@ -154,7 +154,7 @@ export default function BusinessPage() {
         <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <div key={s.title.en}>
-              <div className="font-cormorant mb-3 text-[2.6rem] font-light text-accent">0{i + 1}</div>
+              <div className="font-display mb-3 text-[2.6rem] font-light text-accent">0{i + 1}</div>
               <h3 className="mb-2 text-[0.8rem] uppercase tracking-[0.16em] text-charcoal">{tx(s.title)}</h3>
               <p className="text-[0.86rem] leading-[1.8] text-mid">{tx(s.desc)}</p>
             </div>
@@ -163,8 +163,8 @@ export default function BusinessPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-charcoal px-5 py-20 text-center sm:px-8 lg:px-12 lg:py-24">
-        <h2 className="font-cormorant mb-8 text-[2.4rem] font-light text-cream sm:text-[3rem]">
+      <section className="theme-dark bg-charcoal px-5 py-20 text-center sm:px-8 lg:px-12 lg:py-24">
+        <h2 className="font-display mb-8 text-[2.4rem] font-light text-cream sm:text-[3rem]">
           {en ? 'Have a project in mind?' : 'Є проєкт на думці?'}
         </h2>
         <Link href="/contact" className="inline-flex items-center bg-accent px-8 py-4 text-[0.72rem] uppercase tracking-[0.18em] text-charcoal no-underline">

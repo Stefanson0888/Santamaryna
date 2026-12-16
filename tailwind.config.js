@@ -1,20 +1,22 @@
 /** @type {import('tailwindcss').Config} */
+const v = name => `rgb(var(--${name}) / <alpha-value>)`
 module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
       colors: {
-        cream: '#F8F5F0',
-        'warm-white': '#FDFCFA',
-        charcoal: '#1A1814',
-        mid: '#6B6560',
-        light: '#C8C2B8',
-        accent: '#B8976A',
-        'accent-light': '#E8D9C0',
+        cream: v('cream'),
+        'warm-white': v('warm-white'),
+        charcoal: v('charcoal'),
+        mid: v('mid'),
+        light: v('light'),
+        accent: v('accent'),
+        'accent-light': v('accent-light'),
+        bright: v('bright'),
       },
       fontFamily: {
-        cormorant: ['Cormorant Garamond', 'serif'],
-        jost: ['Jost', 'sans-serif'],
+        display: ['Manrope', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
     },
   },
