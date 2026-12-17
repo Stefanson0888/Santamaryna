@@ -6,9 +6,10 @@ import crypto from 'crypto'
 //   WAYFORPAY_DOMAIN           — домен магазину (santamaryna.com)
 
 export const wfp = {
-  account: process.env.WAYFORPAY_MERCHANT_ACCOUNT || '',
-  secret: process.env.WAYFORPAY_SECRET_KEY || '',
-  domain: process.env.WAYFORPAY_DOMAIN || 'santamaryna.com',
+  // .trim() прибирає випадкові пробіли й перенесення рядка, скопійовані разом з ключем
+  account: (process.env.WAYFORPAY_MERCHANT_ACCOUNT || '').trim(),
+  secret: (process.env.WAYFORPAY_SECRET_KEY || '').trim(),
+  domain: (process.env.WAYFORPAY_DOMAIN || 'santamaryna.com').trim().replace(/^https?:\/\//, '').replace(/\/+$/, ''),
 }
 
 export const siteUrl = () => `https://${wfp.domain}`
