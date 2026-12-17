@@ -4,9 +4,9 @@ export const SELLER = {
   nameUa: 'ФОП Стефанішин Станіслав Володимирович',
   nameEn: 'Sole Proprietor Stanislav Stefanishyn',
   taxId: '3072118894',
-  addressUa: '[Адреса реєстрації ФОП]',
-  addressEn: '[Registered address]',
-  phone: '[+380 XX XXX XX XX]',
+  addressUa: 'Україна, м. Дніпро, вул. В. Мономаха, 8/54',
+  addressEn: '8/54 V. Monomakha St., Dnipro, Ukraine',
+  phone: '+380 97 817 11 11',
   email: 'hello@santamaryna.com',
 }
 
