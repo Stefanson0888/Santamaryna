@@ -46,6 +46,8 @@ export function statusSignatureValid(s: WfpStatus) {
 }
 
 // Запитати у WayForPay актуальний статус замовлення (на випадок, якщо повідомлення не дійшло)
+export let lastCheck: { reason?: string; reasonCode?: string | number; transactionStatus?: string; signatureOk?: boolean } = {}
+
 export async function checkStatus(orderReference: string): Promise<WfpStatus | null> {
   try {
     const res = await fetch('https://api.wayforpay.com/api', {
@@ -60,10 +62,12 @@ export async function checkStatus(orderReference: string): Promise<WfpStatus | n
       }),
       cache: 'no-store',
     })
-    const s = (await res.json()) as WfpStatus
+    const s = (await res.json()) as WfpStatus & { reason?: string }
+    lastCheck = { reason: s?.reason, reasonCode: s?.reasonCode, transactionStatus: s?.transactionStatus, signatureOk: s?.merchantSignature ? statusSignatureValid(s) : undefined }
     if (!s?.transactionStatus || !statusSignatureValid(s)) return null
     return s
-  } catch {
+  } catch (e) {
+    lastCheck = { reason: `fetch error: ${(e as Error).message}` }
     return null
   }
 }
