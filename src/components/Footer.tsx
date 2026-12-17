@@ -41,6 +41,10 @@ export default function Footer() {
           © {year} SantaMaryna
           <br />
           {lang === 'en' ? SELLER.nameEn : SELLER.nameUa} · {lang === 'en' ? 'Tax ID' : 'РНОКПП'} {SELLER.taxId}
+          <br />
+          {lang === 'en' ? SELLER.addressEn : SELLER.addressUa} ·{' '}
+          <a href={`tel:${SELLER.phone.replace(/\s/g, '')}`} className="text-light/40 no-underline hover:text-cream">{SELLER.phone}</a> ·{' '}
+          <a href={`mailto:${SELLER.email}`} className="text-light/40 no-underline hover:text-cream">{SELLER.email}</a>
         </span>
       </div>
     </footer>
