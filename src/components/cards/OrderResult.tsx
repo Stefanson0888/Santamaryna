@@ -7,7 +7,7 @@ import { CARD_H, CARD_W } from '@/lib/cards'
 
 type St = 'loading' | 'pending' | 'paid' | 'declined' | 'refunded' | 'not_found'
 
-export default function OrderResult({ orderRef }: { orderRef: string }) {
+export default function OrderResult({ orderRef, wfp }: { orderRef: string; wfp?: { st?: string; rc?: string; r?: string } }) {
   const { lang } = useLang()
   const en = lang === 'en'
   const [status, setStatus] = useState<St>('loading')
@@ -24,6 +24,12 @@ export default function OrderResult({ orderRef }: { orderRef: string }) {
         setStatus(j.status)
         n++
         setTries(n)
+        // Якщо WayForPay одразу повернув відмову — не чекаємо
+        const failed = wfp?.st && wfp.st !== 'Approved' && wfp.st !== 'InProcessing' && wfp.st !== 'Pending'
+        if (j.status === 'pending' && failed) {
+          setStatus('declined')
+          return
+        }
         if (j.status === 'pending' && n < 40) setTimeout(poll, 3000)
       } catch {
         if (!stop && n < 40) setTimeout(poll, 3000)
@@ -33,7 +39,7 @@ export default function OrderResult({ orderRef }: { orderRef: string }) {
     return () => {
       stop = true
     }
-  }, [orderRef])
+  }, [orderRef, wfp?.st])
 
   const img = `/api/cards/image/${orderRef}`
 
@@ -65,9 +71,14 @@ export default function OrderResult({ orderRef }: { orderRef: string }) {
         ) : status === 'declined' ? (
           <>
             <h1 className="font-display mb-4 text-[2.2rem] font-light text-charcoal">{en ? 'Payment didn’t go through' : 'Оплата не пройшла'}</h1>
-            <p className="mb-8 text-[0.9rem] leading-[1.7] text-mid">
+            <p className="mb-4 text-[0.9rem] leading-[1.7] text-mid">
               {en ? 'No money was charged. You can try again.' : 'Кошти не списано. Можна спробувати ще раз.'}
             </p>
+            {(wfp?.r || wfp?.rc || wfp?.st) && (
+              <p className="mb-8 text-[0.78rem] text-mid/80">
+                WayForPay: {[wfp?.st, wfp?.rc && `(${wfp.rc})`, wfp?.r].filter(Boolean).join(' ')}
+              </p>
+            )}
             <Link href="/gifts/valentine" className="inline-flex bg-charcoal px-8 py-4 text-[0.74rem] uppercase tracking-[0.18em] text-warm-white no-underline">
               {en ? 'Back to the card' : 'Повернутися до листівки'}
             </Link>
@@ -90,6 +101,11 @@ export default function OrderResult({ orderRef }: { orderRef: string }) {
                   : 'Зазвичай це кілька секунд.'}
             </p>
           </>
+        )}
+        {status !== 'declined' && (wfp?.r || wfp?.rc || wfp?.st) && (
+          <p className="mt-8 text-[0.78rem] text-mid/80">
+            WayForPay: {[wfp?.st, wfp?.rc && `(${wfp.rc})`, wfp?.r].filter(Boolean).join(' ')}
+          </p>
         )}
         <p className="mt-10 text-[0.72rem] uppercase tracking-[0.14em] text-mid/70">
           {en ? 'Order' : 'Замовлення'} {orderRef}
