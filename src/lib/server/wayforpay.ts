@@ -1,0 +1,68 @@
+import crypto from 'crypto'
+
+// Робота з WayForPay. Ключі беруться зі змінних середовища у Vercel:
+//   WAYFORPAY_MERCHANT_ACCOUNT — технічна назва магазину (santamaryna_com)
+//   WAYFORPAY_SECRET_KEY       — секретний ключ магазину
+//   WAYFORPAY_DOMAIN           — домен магазину (santamaryna.com)
+
+export const wfp = {
+  account: process.env.WAYFORPAY_MERCHANT_ACCOUNT || '',
+  secret: process.env.WAYFORPAY_SECRET_KEY || '',
+  domain: process.env.WAYFORPAY_DOMAIN || 'santamaryna.com',
+}
+
+export const siteUrl = () => `https://${wfp.domain}`
+
+export function wfpConfigured() {
+  return Boolean(wfp.account && wfp.secret)
+}
+
+export function sign(parts: (string | number)[]) {
+  return crypto.createHmac('md5', wfp.secret).update(parts.join(';'), 'utf8').digest('hex')
+}
+
+export function safeEqual(a: string, b: string) {
+  const x = Buffer.from(String(a))
+  const y = Buffer.from(String(b))
+  return x.length === y.length && crypto.timingSafeEqual(x, y)
+}
+
+export type WfpStatus = { orderReference: string; amount: number; currency: string; transactionStatus: string; reasonCode?: number | string; authCode?: string; cardPan?: string; merchantSignature?: string; merchantAccount?: string }
+
+// Підпис, який WayForPay ставить на повідомлення про оплату і на CHECK_STATUS
+export function statusSignatureValid(s: WfpStatus) {
+  const expected = sign([
+    s.merchantAccount ?? wfp.account,
+    s.orderReference,
+    s.amount,
+    s.currency,
+    s.authCode ?? '',
+    s.cardPan ?? '',
+    s.transactionStatus,
+    s.reasonCode ?? '',
+  ])
+  return Boolean(s.merchantSignature) && safeEqual(expected, s.merchantSignature!)
+}
+
+// Запитати у WayForPay актуальний статус замовлення (на випадок, якщо повідомлення не дійшло)
+export async function checkStatus(orderReference: string): Promise<WfpStatus | null> {
+  try {
+    const res = await fetch('https://api.wayforpay.com/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        transactionType: 'CHECK_STATUS',
+        merchantAccount: wfp.account,
+        orderReference,
+        merchantSignature: sign([wfp.account, orderReference]),
+        apiVersion: 1,
+      }),
+      cache: 'no-store',
+    })
+    const s = (await res.json()) as WfpStatus
+    if (!s?.transactionStatus || !statusSignatureValid(s)) return null
+    return s
+  } catch {
+    return null
+  }
+}

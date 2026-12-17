@@ -20,6 +20,8 @@ export default defineConfig({
           S.documentTypeListItem('service').title('💼  Services'),
           S.documentTypeListItem('greeting').title('🎁  Video Greetings'),
           S.documentTypeListItem('howItWorksStep').title('📋  How It Works'),
+          S.divider(),
+          S.documentTypeListItem('cardOrder').title('💌  Замовлення листівок'),
         ]),
     }),
     visionTool(),

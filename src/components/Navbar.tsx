@@ -9,7 +9,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const links = [
-    { href: '/business', en: 'Business', ua: 'Бізнесу' },
+    { href: '/business', en: 'Business', ua: 'Бізнес' },
     { href: '/gifts', en: 'Gifts', ua: 'Подарунки' },
     { href: '/portfolio', en: 'Work', ua: 'Роботи' },
     { href: '/contact', en: 'Contact', ua: 'Контакт' },
