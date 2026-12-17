@@ -1,16 +1,16 @@
 // Дані продавця. WayForPay вимагає, щоб вони були на сайті.
 // Заміни значення в квадратних дужках на свої реальні дані.
 export const SELLER = {
-  nameUa: '[ФОП Прізвище Ім’я По батькові]',
-  nameEn: '[Sole Proprietor Full Name]',
-  taxId: '[РНОКПП / ІПН]',
+  nameUa: 'ФОП Стефанішин Станіслав Володимирович',
+  nameEn: 'Sole Proprietor Stanislav Stefanishyn',
+  taxId: '3072118894',
   addressUa: '[Адреса реєстрації ФОП]',
   addressEn: '[Registered address]',
   phone: '[+380 XX XXX XX XX]',
   email: 'hello@santamaryna.com',
 }
 
-export const UPDATED = '15.12.2026'
+export const UPDATED = '17.12.2026'
 
 export type Block = { h?: string; p?: string[]; list?: string[] }
 export type LegalDoc = { title: string; intro?: string; blocks: Block[] }
