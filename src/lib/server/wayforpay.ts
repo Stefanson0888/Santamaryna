@@ -10,6 +10,8 @@ export const wfp = {
   account: (process.env.WAYFORPAY_MERCHANT_ACCOUNT || '').trim(),
   secret: (process.env.WAYFORPAY_SECRET_KEY || '').trim(),
   domain: (process.env.WAYFORPAY_DOMAIN || 'santamaryna.com').trim().replace(/^https?:\/\//, '').replace(/\/+$/, ''),
+  // Точний запис домену, як у кабінеті WayForPay (може бути з https://)
+  domainRaw: (process.env.WAYFORPAY_DOMAIN || '').trim(),
 }
 
 export const siteUrl = () => `https://${wfp.domain}`
@@ -70,4 +72,18 @@ export async function checkStatus(orderReference: string): Promise<WfpStatus | n
     lastCheck = { reason: `fetch error: ${(e as Error).message}` }
     return null
   }
+}
+
+// Варіанти запису домену магазину. WayForPay може порівнювати merchantDomainName
+// буквально з полем «Сайт» у кабінеті, тому пробуємо кілька форм.
+export function domainVariants(): string[] {
+  const base = wfp.domain.replace(/^www\./, '')
+  const list = [wfp.domainRaw, wfp.domain, `https://${base}`, `www.${base}`, `https://www.${base}`, base]
+  return Array.from(new Set(list.filter(Boolean)))
+}
+
+let workingDomain: string | null = null
+export const getWorkingDomain = () => workingDomain
+export const setWorkingDomain = (d: string) => {
+  workingDomain = d
 }

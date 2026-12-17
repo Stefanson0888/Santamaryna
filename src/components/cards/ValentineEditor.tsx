@@ -87,7 +87,7 @@ export default function ValentineEditor() {
         body: JSON.stringify({ card: data, email: email.trim() }),
       })
       const j = await r.json()
-      if (!r.ok) throw new Error(j.error === 'wfp' && j.reason ? `wfp:${j.reasonCode ?? ''} ${j.reason}` : j.error || 'error')
+      if (!r.ok) throw new Error(j.error === 'wfp' && j.reason ? `wfp:${j.reasonCode ?? ''} ${j.reason}${j.tried ? ' · ' + j.tried.join(' | ') : ''}` : j.error || 'error')
       // Сторінку замовлення «підкладаємо» під кнопку «Назад»,
       // а потім ведемо клієнта на сторінку оплати WayForPay
       window.history.replaceState(null, '', `/gifts/valentine/order/${j.orderReference}`)
