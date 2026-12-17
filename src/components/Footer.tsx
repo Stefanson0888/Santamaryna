@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useLang } from '@/lib/lang'
+import { SELLER } from '@/lib/legal'
 
 export default function Footer() {
   const { lang } = useLang()
@@ -36,8 +37,10 @@ export default function Footer() {
           ))}
         </div>
 
-        <span className="text-[0.65rem] tracking-[0.05em] text-light/40">
+        <span className="text-center text-[0.65rem] leading-[1.6] tracking-[0.05em] text-light/40 sm:text-right">
           © {year} SantaMaryna
+          <br />
+          {lang === 'en' ? SELLER.nameEn : SELLER.nameUa} · {lang === 'en' ? 'Tax ID' : 'РНОКПП'} {SELLER.taxId}
         </span>
       </div>
     </footer>
