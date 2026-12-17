@@ -6,7 +6,7 @@ export const SELLER = {
   taxId: '3072118894',
   addressUa: 'Україна, м. Дніпро, вул. В. Мономаха, 8/54',
   addressEn: '8/54 V. Monomakha St., Dnipro, Ukraine',
-  phone: '+380 66 310 38 22',
+  phone: '+380 97 817 11 11',
   email: 'hello@santamaryna.com',
 }
 
