@@ -27,7 +27,8 @@ export async function POST(req: NextRequest) {
   const orderReference = newOrderReference()
   const amount = CARD_PRICE.uah
   const currency = 'UAH'
-  const productName = card.lang === 'en' ? "Personalized Valentine's card" : 'Персональна листівка до Дня закоханих'
+  // Без апострофів та інших спецсимволів — вони можуть ламати підпис WayForPay
+  const productName = card.lang === 'en' ? 'Personalized Valentine card' : 'Персональна листівка до Дня закоханих'
   const orderDate = Math.floor(Date.now() / 1000)
 
   try {
