@@ -74,7 +74,7 @@ export default function ValentineEditor() {
       const r = await fetch('/api/cards/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ card: data, email: email.trim() }),
+        body: JSON.stringify({ card: data, email: email.trim(), mode: new URLSearchParams(window.location.search).get('wfp') || undefined }),
       })
       const j = await r.json()
       if (!r.ok) throw new Error(j.error || 'error')

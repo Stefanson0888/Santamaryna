@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { CARD_PRICE, clean } from '@/lib/cards'
 import { createOrder, newOrderReference, ordersConfigured } from '@/lib/server/orders'
-import { sign, siteUrl, wfp, wfpConfigured } from '@/lib/server/wayforpay'
+import { WFP_TEST, sign, siteUrl, wfp, wfpConfigured } from '@/lib/server/wayforpay'
 
 export const runtime = 'nodejs'
 
@@ -38,10 +38,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'storage' }, { status: 500 })
   }
 
+  // Діагностичні режими (?wfp=test | ?wfp=bare на сторінці листівки):
+  //   test — публічний тестовий магазин WayForPay, щоб перевірити наш код
+  //   bare — твій магазин, лише обов'язкові поля, без повернення на сайт
+  const mode = body.mode === 'test' || body.mode === 'bare' ? body.mode : 'normal'
+  const m = mode === 'test' ? WFP_TEST : { account: wfp.account, secret: wfp.secret, domain: wfp.domain }
+
   const fields: Record<string, string | number> = {
-    merchantAccount: wfp.account,
-    merchantAuthType: 'SimpleSignature',
-    merchantDomainName: wfp.domain,
+    merchantAccount: m.account,
+    merchantDomainName: m.domain,
     merchantTransactionSecureType: 'AUTO',
     orderReference,
     orderDate,
@@ -50,12 +55,18 @@ export async function POST(req: NextRequest) {
     'productName[]': productName,
     'productCount[]': 1,
     'productPrice[]': amount,
-    clientEmail: email,
-    language: card.lang === 'en' ? 'EN' : 'UA',
-    returnUrl: `${siteUrl()}/api/wayforpay/return?order=${orderReference}`,
-    serviceUrl: `${siteUrl()}/api/wayforpay/callback`,
   }
-  fields.merchantSignature = sign([wfp.account, wfp.domain, orderReference, orderDate, amount, currency, productName, 1, amount])
+  if (mode === 'normal') {
+    Object.assign(fields, {
+      merchantAuthType: 'SimpleSignature',
+      clientEmail: email,
+      language: card.lang === 'en' ? 'EN' : 'UA',
+      returnUrl: `${siteUrl()}/api/wayforpay/return?order=${orderReference}`,
+      serviceUrl: `${siteUrl()}/api/wayforpay/callback`,
+    })
+  }
+  fields.merchantSignature = sign([m.account, m.domain, orderReference, orderDate, amount, currency, productName, 1, amount], m.secret)
+  console.log('WayForPay purchase', mode, orderReference)
 
   return NextResponse.json({ action: 'https://secure.wayforpay.com/pay', fields, orderReference })
 }
