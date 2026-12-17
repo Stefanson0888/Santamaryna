@@ -12,6 +12,7 @@ export default function OrderResult({ orderRef, wfp }: { orderRef: string; wfp?:
   const en = lang === 'en'
   const [status, setStatus] = useState<St>('loading')
   const [tries, setTries] = useState(0)
+  const [invoiceUrl, setInvoiceUrl] = useState<string | undefined>()
 
   useEffect(() => {
     let stop = false
@@ -22,6 +23,7 @@ export default function OrderResult({ orderRef, wfp }: { orderRef: string; wfp?:
         const j = await r.json()
         if (stop) return
         setStatus(j.status)
+        if (j.invoiceUrl) setInvoiceUrl(j.invoiceUrl)
         n++
         setTries(n)
         // Якщо WayForPay одразу повернув відмову — не чекаємо
@@ -30,14 +32,23 @@ export default function OrderResult({ orderRef, wfp }: { orderRef: string; wfp?:
           setStatus('declined')
           return
         }
-        if (j.status === 'pending' && n < 40) setTimeout(poll, 3000)
+        if (j.status === 'pending' && n < 200) setTimeout(poll, 3000)
       } catch {
-        if (!stop && n < 40) setTimeout(poll, 3000)
+        if (!stop && n < 200) setTimeout(poll, 3000)
       }
     }
     poll()
+    // Повернулись на вкладку — одразу перевіряємо ще раз
+    const onFocus = () => {
+      if (n >= 200) {
+        n = 0
+        poll()
+      }
+    }
+    window.addEventListener('focus', onFocus)
     return () => {
       stop = true
+      window.removeEventListener('focus', onFocus)
     }
   }, [orderRef, wfp?.st])
 
@@ -90,15 +101,25 @@ export default function OrderResult({ orderRef, wfp }: { orderRef: string; wfp?:
         ) : (
           <>
             <div className="mx-auto mb-6 h-10 w-10 animate-spin rounded-full border-2 border-accent/30 border-t-accent" />
-            <h1 className="font-display mb-3 text-[2rem] font-light text-charcoal">{en ? 'Confirming payment…' : 'Підтверджуємо оплату…'}</h1>
+            <h1 className="font-display mb-3 text-[2rem] font-light text-charcoal">{en ? 'Waiting for payment…' : 'Очікуємо оплату…'}</h1>
+            {invoiceUrl && (
+              <div className="mb-6 mt-6">
+                <a href={invoiceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex bg-charcoal px-8 py-4 text-[0.74rem] uppercase tracking-[0.18em] text-warm-white no-underline transition-colors hover:bg-accent">
+                  {en ? 'Open payment page' : 'Перейти до оплати'}
+                </a>
+                <p className="mt-3 text-[0.8rem] text-mid">
+                  {en ? 'After paying, come back to this page — your card will appear here automatically.' : 'Після оплати поверніться на цю сторінку — листівка з’явиться тут автоматично.'}
+                </p>
+              </div>
+            )}
             <p className="text-[0.9rem] leading-[1.7] text-mid">
-              {tries >= 40
+              {tries >= 200
                 ? en
                   ? 'This is taking longer than usual. Refresh the page in a minute, or write to us.'
                   : 'Це триває довше, ніж зазвичай. Оновіть сторінку за хвилину або напишіть нам.'
                 : en
-                  ? 'Usually it takes a few seconds.'
-                  : 'Зазвичай це кілька секунд.'}
+                  ? 'Once paid, confirmation takes a few seconds.'
+                  : 'Після оплати підтвердження займає кілька секунд.'}
             </p>
           </>
         )}

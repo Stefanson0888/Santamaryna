@@ -28,6 +28,7 @@ export type CardOrder = {
   card: CardData
   createdAt: string
   paidAt?: string
+  invoiceUrl?: string
 }
 
 const idFor = (ref: string) => `orders.${ref}`
@@ -71,6 +72,7 @@ export async function getOrder(ref: string): Promise<CardOrder | null> {
     card: { ...doc.card, photo: doc.photo || undefined },
     createdAt: doc.createdAt,
     paidAt: doc.paidAt,
+    invoiceUrl: doc.invoiceUrl,
   }
 }
 
@@ -78,4 +80,8 @@ export async function setOrderStatus(ref: string, status: OrderStatus) {
   const patch: Record<string, unknown> = { status }
   if (status === 'paid') patch.paidAt = new Date().toISOString()
   await writeClient.patch(idFor(ref)).set(patch).commit()
+}
+
+export async function setInvoiceUrl(ref: string, invoiceUrl: string) {
+  await writeClient.patch(idFor(ref)).set({ invoiceUrl }).commit()
 }
