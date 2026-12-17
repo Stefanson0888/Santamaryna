@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { CARD_PRICE, clean } from '@/lib/cards'
 import { createOrder, newOrderReference, ordersConfigured, setInvoiceUrl } from '@/lib/server/orders'
-import { sign, siteUrl, wfp, wfpConfigured } from '@/lib/server/wayforpay'
+import { domainVariants, getWorkingDomain, setWorkingDomain, sign, siteUrl, wfp, wfpConfigured } from '@/lib/server/wayforpay'
 
 export const runtime = 'nodejs'
 
@@ -39,12 +39,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'storage' }, { status: 500 })
   }
 
-  const request = {
+  const buildRequest = (domain: string) => ({
     transactionType: 'CREATE_INVOICE',
     merchantAccount: wfp.account,
     merchantAuthType: 'SimpleSignature',
-    merchantDomainName: wfp.domain,
-    merchantSignature: sign([wfp.account, wfp.domain, orderReference, orderDate, amount, currency, productName, 1, amount]),
+    merchantDomainName: domain,
+    merchantSignature: sign([wfp.account, domain, orderReference, orderDate, amount, currency, productName, 1, amount]),
     apiVersion: 1,
     language: card.lang === 'en' ? 'EN' : 'UA',
     serviceUrl: `${siteUrl()}/api/wayforpay/callback`,
@@ -59,27 +59,45 @@ export async function POST(req: NextRequest) {
     productCount: [1],
     paymentSystems: 'card;applePay;googlePay',
     clientEmail: email,
+  })
+
+  // Спершу домен, що вже спрацював; якщо WayForPay відповідає 1118 — пробуємо інші записи
+  const known = getWorkingDomain()
+  const variants = known ? [known, ...domainVariants().filter(d => d !== known)] : domainVariants()
+  const tried: string[] = []
+  let invoiceUrl = ''
+  let last: { reason?: string | number; reasonCode?: string | number } = {}
+
+  for (const domain of variants) {
+    try {
+      const res = await fetch('https://api.wayforpay.com/api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(buildRequest(domain)),
+        cache: 'no-store',
+      })
+      const j = (await res.json()) as { invoiceUrl?: string; reason?: string | number; reasonCode?: string | number }
+      console.log('WayForPay CREATE_INVOICE', orderReference, JSON.stringify(domain), j.reason, j.reasonCode)
+      tried.push(`${domain}→${j.reasonCode ?? j.reason}`)
+      last = j
+      if (typeof j.invoiceUrl === 'string' && j.invoiceUrl.startsWith('https://')) {
+        invoiceUrl = j.invoiceUrl
+        setWorkingDomain(domain)
+        break
+      }
+      // Пробуємо інший домен лише при «Merchant Restriction»
+      if (String(j.reasonCode) !== '1118' && String(j.reason) !== '1118') break
+    } catch (e) {
+      console.error('WayForPay CREATE_INVOICE failed', e)
+      tried.push(`${domain}→fetch error`)
+      break
+    }
   }
 
-  let invoiceUrl = ''
-  try {
-    const res = await fetch('https://api.wayforpay.com/api', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(request),
-      cache: 'no-store',
-    })
-    const j = (await res.json()) as { invoiceUrl?: string; reason?: string | number; reasonCode?: string | number }
-    console.log('WayForPay CREATE_INVOICE', orderReference, j.reason, j.reasonCode)
-    invoiceUrl = typeof j.invoiceUrl === 'string' && j.invoiceUrl.startsWith('https://') ? j.invoiceUrl : ''
-    if (!invoiceUrl) {
-      return NextResponse.json({ error: 'wfp', reason: j.reason, reasonCode: j.reasonCode }, { status: 502 })
-    }
-  } catch (e) {
-    console.error('WayForPay CREATE_INVOICE failed', e)
-    return NextResponse.json({ error: 'wfp' }, { status: 502 })
+  if (!invoiceUrl) {
+    return NextResponse.json({ error: 'wfp', reason: last.reason, reasonCode: last.reasonCode, tried }, { status: 502 })
   }
 
   await setInvoiceUrl(orderReference, invoiceUrl).catch(e => console.error('Orders: save invoiceUrl failed', e))
-  return NextResponse.json({ orderReference, invoiceUrl })
+  return NextResponse.json({ orderReference, invoiceUrl, domain: getWorkingDomain() })
 }
