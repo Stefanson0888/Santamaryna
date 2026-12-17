@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { CARD_PRICE, clean } from '@/lib/cards'
-import { createOrder, newOrderReference, ordersConfigured } from '@/lib/server/orders'
-import { WFP_TEST, sign, siteUrl, wfp, wfpConfigured } from '@/lib/server/wayforpay'
+import { createOrder, newOrderReference, ordersConfigured, setInvoiceUrl } from '@/lib/server/orders'
+import { sign, siteUrl, wfp, wfpConfigured } from '@/lib/server/wayforpay'
 
 export const runtime = 'nodejs'
 
-// Створює замовлення і повертає поля форми оплати WayForPay
+// Створює замовлення і рахунок у WayForPay (CREATE_INVOICE).
+// Повертає посилання на сторінку оплати WayForPay.
 export async function POST(req: NextRequest) {
   if (!wfpConfigured() || !ordersConfigured()) {
     console.error('Card order: WayForPay or Sanity write token is not configured')
@@ -38,35 +39,47 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'storage' }, { status: 500 })
   }
 
-  // Діагностичні режими (?wfp=test | ?wfp=bare на сторінці листівки):
-  //   test — публічний тестовий магазин WayForPay, щоб перевірити наш код
-  //   bare — твій магазин, лише обов'язкові поля, без повернення на сайт
-  const mode = body.mode === 'test' || body.mode === 'bare' ? body.mode : 'normal'
-  const m = mode === 'test' ? WFP_TEST : { account: wfp.account, secret: wfp.secret, domain: wfp.domain }
-
-  const fields: Record<string, string | number> = {
-    merchantAccount: m.account,
-    merchantDomainName: m.domain,
-    merchantTransactionSecureType: 'AUTO',
+  const request = {
+    transactionType: 'CREATE_INVOICE',
+    merchantAccount: wfp.account,
+    merchantAuthType: 'SimpleSignature',
+    merchantDomainName: wfp.domain,
+    merchantSignature: sign([wfp.account, wfp.domain, orderReference, orderDate, amount, currency, productName, 1, amount]),
+    apiVersion: 1,
+    language: card.lang === 'en' ? 'EN' : 'UA',
+    serviceUrl: `${siteUrl()}/api/wayforpay/callback`,
+    returnUrl: `${siteUrl()}/api/wayforpay/return?order=${orderReference}`,
     orderReference,
     orderDate,
     amount,
     currency,
-    'productName[]': productName,
-    'productCount[]': 1,
-    'productPrice[]': amount,
+    orderTimeout: 86400,
+    productName: [productName],
+    productPrice: [amount],
+    productCount: [1],
+    paymentSystems: 'card;applePay;googlePay',
+    clientEmail: email,
   }
-  if (mode === 'normal') {
-    Object.assign(fields, {
-      merchantAuthType: 'SimpleSignature',
-      clientEmail: email,
-      language: card.lang === 'en' ? 'EN' : 'UA',
-      returnUrl: `${siteUrl()}/api/wayforpay/return?order=${orderReference}`,
-      serviceUrl: `${siteUrl()}/api/wayforpay/callback`,
-    })
-  }
-  fields.merchantSignature = sign([m.account, m.domain, orderReference, orderDate, amount, currency, productName, 1, amount], m.secret)
-  console.log('WayForPay purchase', mode, orderReference)
 
-  return NextResponse.json({ action: 'https://secure.wayforpay.com/pay', fields, orderReference })
+  let invoiceUrl = ''
+  try {
+    const res = await fetch('https://api.wayforpay.com/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(request),
+      cache: 'no-store',
+    })
+    const j = (await res.json()) as { invoiceUrl?: string; reason?: string | number; reasonCode?: string | number }
+    console.log('WayForPay CREATE_INVOICE', orderReference, j.reason, j.reasonCode)
+    invoiceUrl = typeof j.invoiceUrl === 'string' && j.invoiceUrl.startsWith('https://') ? j.invoiceUrl : ''
+    if (!invoiceUrl) {
+      return NextResponse.json({ error: 'wfp', reason: j.reason, reasonCode: j.reasonCode }, { status: 502 })
+    }
+  } catch (e) {
+    console.error('WayForPay CREATE_INVOICE failed', e)
+    return NextResponse.json({ error: 'wfp' }, { status: 502 })
+  }
+
+  await setInvoiceUrl(orderReference, invoiceUrl).catch(e => console.error('Orders: save invoiceUrl failed', e))
+  return NextResponse.json({ orderReference, invoiceUrl })
 }

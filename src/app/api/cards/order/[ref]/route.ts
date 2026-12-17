@@ -29,5 +29,5 @@ export async function GET(_req: NextRequest, { params }: { params: { ref: string
     }
   }
 
-  return NextResponse.json({ status, lang: order.card.lang, wfp })
+  return NextResponse.json({ status, lang: order.card.lang, wfp, invoiceUrl: status === 'pending' ? order.invoiceUrl : undefined })
 }

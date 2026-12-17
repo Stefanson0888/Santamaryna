@@ -55,6 +55,16 @@ export default function ValentineEditor() {
     return () => ro.disconnect()
   }, [])
 
+  // Якщо клієнт натиснув «Назад» на сторінці WayForPay, браузер може показати
+  // збережену копію редактора — тоді перезавантажуємо, щоб відкрилась сторінка замовлення
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted && window.location.pathname.startsWith('/gifts/valentine/order/')) window.location.reload()
+    }
+    window.addEventListener('pageshow', onShow)
+    return () => window.removeEventListener('pageshow', onShow)
+  }, [])
+
   async function pay() {
     setErr('')
     if (!data.to) {
@@ -74,24 +84,14 @@ export default function ValentineEditor() {
       const r = await fetch('/api/cards/order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ card: data, email: email.trim(), mode: new URLSearchParams(window.location.search).get('wfp') || undefined }),
+        body: JSON.stringify({ card: data, email: email.trim() }),
       })
       const j = await r.json()
-      if (!r.ok) throw new Error(j.error || 'error')
-      // Відправляємо клієнта на захищену сторінку оплати WayForPay
-      const form = document.createElement('form')
-      form.method = 'POST'
-      form.action = j.action
-      form.acceptCharset = 'utf-8'
-      for (const [k, v] of Object.entries(j.fields as Record<string, string | number>)) {
-        const i = document.createElement('input')
-        i.type = 'hidden'
-        i.name = k
-        i.value = String(v)
-        form.appendChild(i)
-      }
-      document.body.appendChild(form)
-      form.submit()
+      if (!r.ok) throw new Error(j.error === 'wfp' && j.reason ? `wfp:${j.reasonCode ?? ''} ${j.reason}` : j.error || 'error')
+      // Сторінку замовлення «підкладаємо» під кнопку «Назад»,
+      // а потім ведемо клієнта на сторінку оплати WayForPay
+      window.history.replaceState(null, '', `/gifts/valentine/order/${j.orderReference}`)
+      window.location.href = j.invoiceUrl
     } catch (e) {
       setBusy(false)
       setErr(
@@ -99,9 +99,10 @@ export default function ValentineEditor() {
           ? en
             ? 'Online payment is launching very soon. Meanwhile, write to us and we’ll make your card by hand.'
             : 'Онлайн-оплата запрацює зовсім скоро. А поки напишіть нам — зробимо листівку вручну.'
-          : en
-            ? 'Something went wrong. Please try again or write to us.'
-            : 'Щось пішло не так. Спробуйте ще раз або напишіть нам.',
+          : (en
+              ? 'Something went wrong. Please try again or write to us.'
+              : 'Щось пішло не так. Спробуйте ще раз або напишіть нам.') +
+              ((e as Error).message.startsWith('wfp:') ? ` (WayForPay: ${(e as Error).message.slice(4)})` : ''),
       )
     }
   }

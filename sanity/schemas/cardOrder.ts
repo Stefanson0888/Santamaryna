@@ -36,6 +36,7 @@ export default defineType({
         { name: 'from', title: 'Підпис', type: 'string' },
       ],
     }),
+    defineField({ name: 'invoiceUrl', title: 'Посилання на оплату', type: 'url' }),
     defineField({ name: 'photo', title: 'Фото (дані)', type: 'text', hidden: true }),
   ],
   orderings: [{ title: 'Нові спочатку', name: 'newest', by: [{ field: 'createdAt', direction: 'desc' }] }],

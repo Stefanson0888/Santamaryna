@@ -22,9 +22,6 @@ export function sign(parts: (string | number)[], secret = wfp.secret) {
   return crypto.createHmac('md5', secret).update(parts.join(';'), 'utf8').digest('hex')
 }
 
-// Публічний тестовий магазин із документації WayForPay — лише для діагностики
-export const WFP_TEST = { account: 'test_merch_n1', secret: 'flk3409refn54t54t*FNJRET', domain: 'www.market.ua' }
-
 export function safeEqual(a: string, b: string) {
   const x = Buffer.from(String(a))
   const y = Buffer.from(String(b))
