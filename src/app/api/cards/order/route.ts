@@ -67,8 +67,6 @@ export async function POST(req: NextRequest) {
   const tried: string[] = []
   let invoiceUrl = ''
   let last: { reason?: string | number; reasonCode?: string | number } = {}
-  // Для підтримки показуємо запит з основним доменом (перша спроба)
-  const firstRequest = buildRequest(variants[0])
 
   for (const domain of variants) {
     try {
@@ -97,15 +95,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (!invoiceUrl) {
-    // Технічні дані для підтримки WayForPay: точний запит (без секретного ключа) і відповідь
-    const debug = {
-      endpoint: 'POST https://api.wayforpay.com/api',
-      time: new Date().toISOString(),
-      request: firstRequest,
-      response: last,
-      triedDomains: tried,
-    }
-    return NextResponse.json({ error: 'wfp', reason: last.reason, reasonCode: last.reasonCode, tried, debug }, { status: 502 })
+    return NextResponse.json({ error: 'wfp', reasonCode: last.reasonCode }, { status: 502 })
   }
 
   await setInvoiceUrl(orderReference, invoiceUrl).catch(e => console.error('Orders: save invoiceUrl failed', e))

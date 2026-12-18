@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getOrder, setOrderStatus } from '@/lib/server/orders'
-import { checkStatus, lastCheck } from '@/lib/server/wayforpay'
+import { checkStatus } from '@/lib/server/wayforpay'
 import { notifyPaid } from '@/lib/server/notifyPaid'
 
 export const runtime = 'nodejs'
@@ -13,10 +13,8 @@ export async function GET(_req: NextRequest, { params }: { params: { ref: string
   if (!order) return NextResponse.json({ status: 'not_found' }, { status: 404 })
 
   let status = order.status
-  let wfp: typeof lastCheck | undefined
   if (status === 'pending') {
     const s = await checkStatus(order.orderReference)
-    wfp = { ...lastCheck }
     if (s && Number(s.amount) === order.amount && s.currency === order.currency) {
       if (s.transactionStatus === 'Approved') {
         await setOrderStatus(order.orderReference, 'paid')
@@ -29,5 +27,5 @@ export async function GET(_req: NextRequest, { params }: { params: { ref: string
     }
   }
 
-  return NextResponse.json({ status, lang: order.card.lang, wfp, invoiceUrl: status === 'pending' ? order.invoiceUrl : undefined })
+  return NextResponse.json({ status, lang: order.card.lang, invoiceUrl: status === 'pending' ? order.invoiceUrl : undefined })
 }
