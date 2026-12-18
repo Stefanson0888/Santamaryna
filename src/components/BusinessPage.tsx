@@ -118,6 +118,26 @@ export default function BusinessPage() {
         </div>
       </section>
 
+      {/* Corporate greetings */}
+      <section className="theme-dark bg-charcoal px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+        <Link href="/business/greetings" className="group grid grid-cols-1 items-center gap-6 border border-white/10 p-8 no-underline transition-colors hover:border-accent lg:grid-cols-[1fr_auto] lg:p-12">
+          <div>
+            <div className="section-label">{en ? 'New · HR subscription' : 'Новинка · підписка для HR'}</div>
+            <h2 className="font-display mb-3 text-[2.2rem] font-light leading-[1.05] text-cream sm:text-[2.8rem]">
+              {en ? 'Corporate greetings for every employee' : 'Корпоративні привітання для кожного співробітника'}
+            </h2>
+            <p className="max-w-2xl text-[0.9rem] leading-[1.8] text-white/60">
+              {en
+                ? 'Personal branded cards and animations on birthdays and holidays — automatically, all year.'
+                : 'Персональні брендовані листівки та анімації на дні народження і свята — автоматично, весь рік.'}
+            </p>
+          </div>
+          <span className="inline-flex w-fit items-center bg-accent px-7 py-3.5 text-[0.72rem] uppercase tracking-[0.18em] text-charcoal">
+            {en ? 'Learn more →' : 'Детальніше →'}
+          </span>
+        </Link>
+      </section>
+
       {/* Legal niche */}
       <section className="grid grid-cols-1 bg-cream lg:grid-cols-[1.2fr_1fr]">
         <div className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
