@@ -128,9 +128,6 @@ export default function OrderResult({ orderRef, wfp }: { orderRef: string; wfp?:
             WayForPay: {[wfp?.st, wfp?.rc && `(${wfp.rc})`, wfp?.r].filter(Boolean).join(' ')}
           </p>
         )}
-        {wfp?.d && status !== 'paid' && (
-          <p className="mt-6 break-all font-mono text-[0.68rem] text-mid/60">{wfp.d}</p>
-        )}
         <p className="mt-10 text-[0.72rem] uppercase tracking-[0.14em] text-mid/70">
           {en ? 'Order' : 'Замовлення'} {orderRef}
         </p>

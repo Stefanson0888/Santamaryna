@@ -40,8 +40,6 @@ export default function ValentineEditor() {
   const [email, setEmail] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-  const [debug, setDebug] = useState('')
-  const [copied, setCopied] = useState(false)
 
   const wish = wishIdx === -1 ? customWish : WISHES[lang][wishIdx]
   const data = clean({ design, lang, to, from, wish, photo })
@@ -89,8 +87,7 @@ export default function ValentineEditor() {
         body: JSON.stringify({ card: data, email: email.trim() }),
       })
       const j = await r.json()
-      if (!r.ok && j.debug) setDebug(JSON.stringify(j.debug, null, 2))
-      if (!r.ok) throw new Error(j.error === 'wfp' && j.reason ? `wfp:${j.reasonCode ?? ''} ${j.reason}${j.tried ? ' · ' + j.tried.join(' | ') : ''}` : j.error || 'error')
+      if (!r.ok) throw new Error(j.error === 'wfp' && j.reasonCode ? `wfp:${j.reasonCode}` : j.error || 'error')
       // Сторінку замовлення «підкладаємо» під кнопку «Назад»,
       // а потім ведемо клієнта на сторінку оплати WayForPay
       window.history.replaceState(null, '', `/gifts/valentine/order/${j.orderReference}`)
@@ -225,22 +222,6 @@ export default function ValentineEditor() {
             >
               {busy ? (en ? 'Opening payment…' : 'Відкриваємо оплату…') : en ? `Pay ${CARD_PRICE.uah} UAH` : `Оплатити ${CARD_PRICE.uah} ₴`}
             </button>
-            {err && debug && (
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(debug)
-                    setCopied(true)
-                  } catch {
-                    setCopied(false)
-                  }
-                }}
-                className="mt-3 border border-black/[0.15] bg-warm-white px-4 py-2 text-[0.72rem] uppercase tracking-[0.12em] text-charcoal"
-              >
-                {copied ? (en ? 'Copied ✓' : 'Скопійовано ✓') : en ? 'Copy technical details' : 'Скопіювати технічні дані'}
-              </button>
-            )}
             {err && <p className="mt-3 text-[0.84rem] leading-[1.6] text-red-700">{err}{' '}<Link href="/contact" className="text-accent">{en ? 'Contact us →' : 'Написати →'}</Link></p>}
             <p className="mt-4 text-[0.75rem] leading-[1.6] text-mid">
               {en ? 'Secure payment via WayForPay: card, Apple Pay, Google Pay. By paying you accept the ' : 'Безпечна оплата через WayForPay: картка, Apple Pay, Google Pay. Оплачуючи, ви погоджуєтесь з '}
