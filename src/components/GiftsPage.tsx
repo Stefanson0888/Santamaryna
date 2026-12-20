@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { useLang } from '@/lib/lang'
-import { CARD_PRICE } from '@/lib/cards'
 
 type L = { en: string; ua: string }
 
@@ -13,7 +12,7 @@ const PRODUCTS: { title: L; desc: L; price: L; href?: string; soon?: boolean; bg
       en: 'A personal card with a name, your words and a photo — see it instantly as you type.',
       ua: 'Персональна листівка з ім’ям, вашими словами та фото — бачите результат одразу.',
     },
-    price: { en: `${CARD_PRICE.uah} UAH`, ua: `${CARD_PRICE.uah} ₴` },
+    price: { en: 'Free', ua: 'Безкоштовно' },
     href: '/gifts/valentine',
     bg: 'linear-gradient(135deg,#F4C6D2 0%,#D97A95 100%)',
     icon: '♥',

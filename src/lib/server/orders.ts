@@ -85,3 +85,9 @@ export async function setOrderStatus(ref: string, status: OrderStatus) {
 export async function setInvoiceUrl(ref: string, invoiceUrl: string) {
   await writeClient.patch(idFor(ref)).set({ invoiceUrl }).commit()
 }
+
+// Контакти з безкоштовних листівок. Приватні документи «leads.XXXX» — без ключа їх не видно.
+export async function saveCardLead(l: { email: string; marketing: boolean; design: string; lang: string }) {
+  const id = `leads.L${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 6).toUpperCase()}`
+  await writeClient.create({ _id: id, _type: 'cardLead', ...l, createdAt: new Date().toISOString() })
+}

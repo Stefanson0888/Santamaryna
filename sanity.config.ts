@@ -22,6 +22,7 @@ export default defineConfig({
           S.documentTypeListItem('howItWorksStep').title('📋  How It Works'),
           S.divider(),
           S.documentTypeListItem('cardOrder').title('💌  Замовлення листівок'),
+          S.documentTypeListItem('cardLead').title('📇  Листівки: контакти'),
         ]),
     }),
     visionTool(),
