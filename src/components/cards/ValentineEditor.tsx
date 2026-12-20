@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useLang } from '@/lib/lang'
 import CardArt from './CardArt'
-import { CARD_H, CARD_PRICE, CARD_W, CardDesign, DESIGNS, LIMITS, WISHES, clean } from '@/lib/cards'
+import { CARD_H, CARD_W, CardDesign, DESIGNS, LIMITS, WISHES, clean } from '@/lib/cards'
 
 // Зменшує фото в браузері, щоб воно швидко передавалось і не важило мегабайти
 function shrinkPhoto(file: File): Promise<string> {
@@ -40,6 +40,8 @@ export default function ValentineEditor() {
   const [email, setEmail] = useState('')
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  const [marketing, setMarketing] = useState(false)
+  const [done, setDone] = useState<string | null>(null) // посилання на готову картинку
 
   const wish = wishIdx === -1 ? customWish : WISHES[lang][wishIdx]
   const data = clean({ design, lang, to, from, wish, photo })
@@ -55,24 +57,15 @@ export default function ValentineEditor() {
     return () => ro.disconnect()
   }, [])
 
-  // Якщо клієнт натиснув «Назад» на сторінці WayForPay, браузер може показати
-  // збережену копію редактора — тоді перезавантажуємо, щоб відкрилась сторінка замовлення
-  useEffect(() => {
-    const onShow = (e: PageTransitionEvent) => {
-      if (e.persisted && window.location.pathname.startsWith('/gifts/valentine/order/')) window.location.reload()
-    }
-    window.addEventListener('pageshow', onShow)
-    return () => window.removeEventListener('pageshow', onShow)
-  }, [])
-
-  async function pay() {
+  // Безкоштовна листівка: сервер збирає PNG, браузер її завантажує
+  async function download() {
     setErr('')
     if (!data.to) {
       setErr(en ? 'Enter a name for the card' : 'Впишіть звертання для листівки')
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setErr(en ? 'Enter a valid email — we’ll send the receipt there' : 'Впишіть коректний email — туди прийде чек')
+      setErr(en ? 'Enter a valid email' : 'Впишіть коректний email')
       return
     }
     if (design === 'photo' && !photo) {
@@ -81,29 +74,24 @@ export default function ValentineEditor() {
     }
     setBusy(true)
     try {
-      const r = await fetch('/api/cards/order', {
+      const r = await fetch('/api/cards/free', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ card: data, email: email.trim() }),
+        body: JSON.stringify({ card: data, email: email.trim(), marketing }),
       })
-      const j = await r.json()
-      if (!r.ok) throw new Error(j.error === 'wfp' && j.reasonCode ? `wfp:${j.reasonCode}` : j.error || 'error')
-      // Сторінку замовлення «підкладаємо» під кнопку «Назад»,
-      // а потім ведемо клієнта на сторінку оплати WayForPay
-      window.history.replaceState(null, '', `/gifts/valentine/order/${j.orderReference}`)
-      window.location.href = j.invoiceUrl
-    } catch (e) {
+      if (!r.ok) throw new Error()
+      const url = URL.createObjectURL(await r.blob())
+      setDone(url)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = 'santamaryna-valentine.png'
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+    } catch {
+      setErr(en ? 'Something went wrong. Please try again.' : 'Щось пішло не так. Спробуйте ще раз.')
+    } finally {
       setBusy(false)
-      setErr(
-        (e as Error).message === 'not_configured'
-          ? en
-            ? 'Online payment is launching very soon. Meanwhile, write to us and we’ll make your card by hand.'
-            : 'Онлайн-оплата запрацює зовсім скоро. А поки напишіть нам — зробимо листівку вручну.'
-          : (en
-              ? 'Something went wrong. Please try again or write to us.'
-              : 'Щось пішло не так. Спробуйте ще раз або напишіть нам.') +
-              ((e as Error).message.startsWith('wfp:') ? ` (WayForPay: ${(e as Error).message.slice(4)})` : ''),
-      )
     }
   }
 
@@ -139,8 +127,8 @@ export default function ValentineEditor() {
       </h1>
       <p className="mb-10 max-w-xl text-[0.92rem] leading-[1.8] text-mid">
         {en
-          ? 'Pick a design, write a name and a wish — see your card instantly. After payment you get a high-quality image without the watermark.'
-          : 'Оберіть дизайн, впишіть ім’я та побажання — і одразу побачите свою листівку. Після оплати отримаєте якісну картинку без водяного знака.'}
+          ? 'Pick a design, write a name and a wish — see your card instantly. Free: just download it and send it to your loved one.'
+          : 'Оберіть дизайн, впишіть ім’я та побажання — і одразу побачите свою листівку. Безкоштовно: завантажте й надішліть коханій людині.'}
       </p>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-14">
@@ -206,27 +194,46 @@ export default function ValentineEditor() {
               </label>
               {photoError && <p className="mt-1.5 text-[0.78rem] text-red-600">{photoError}</p>}
               <p className="mt-1.5 text-[0.75rem] text-mid">
-                {en ? 'Photos are deleted 30 days after the order.' : 'Фото видаляються через 30 днів після замовлення.'}
+                {en ? 'The photo is used only to create your card and is not stored.' : 'Фото використовується лише для створення листівки й не зберігається.'}
               </p>
             </div>
           )}
 
           <div className="border-t border-black/[0.08] pt-7">
-            <label className={label} htmlFor="email">{en ? 'Your email (for the receipt)' : 'Ваш email (для чека)'}</label>
-            <input id="email" type="email" className={`${input} mb-4`} value={email} onChange={e => setEmail(e.target.value)} placeholder="name@gmail.com" />
+            <label className={label} htmlFor="email">{en ? 'Your email' : 'Ваш email'}</label>
+            <input id="email" type="email" className={`${input} mb-3`} value={email} onChange={e => setEmail(e.target.value)} placeholder="name@gmail.com" />
+            <label className="mb-5 flex cursor-pointer items-start gap-3 text-[0.8rem] leading-[1.55] text-mid">
+              <input type="checkbox" checked={marketing} onChange={e => setMarketing(e.target.checked)} className="mt-0.5 accent-[rgb(var(--accent))]" />
+              {en ? 'Send me gift ideas and special offers (rarely, unsubscribe anytime)' : 'Надсилайте мені ідеї подарунків і спеціальні пропозиції (рідко, можна відписатися)'}
+            </label>
             <button
               type="button"
-              onClick={pay}
+              onClick={download}
               disabled={busy}
               className="w-full bg-charcoal px-7 py-4 text-[0.74rem] uppercase tracking-[0.18em] text-warm-white transition-colors hover:bg-accent disabled:opacity-60"
             >
-              {busy ? (en ? 'Opening payment…' : 'Відкриваємо оплату…') : en ? `Pay ${CARD_PRICE.uah} UAH` : `Оплатити ${CARD_PRICE.uah} ₴`}
+              {busy ? (en ? 'Preparing…' : 'Готуємо…') : en ? 'Download free card' : 'Завантажити безкоштовно'}
             </button>
-            {err && <p className="mt-3 text-[0.84rem] leading-[1.6] text-red-700">{err}{' '}<Link href="/contact" className="text-accent">{en ? 'Contact us →' : 'Написати →'}</Link></p>}
+            {err && <p className="mt-3 text-[0.84rem] leading-[1.6] text-red-700">{err}</p>}
             <p className="mt-4 text-[0.75rem] leading-[1.6] text-mid">
-              {en ? 'Secure payment via WayForPay: card, Apple Pay, Google Pay. By paying you accept the ' : 'Безпечна оплата через WayForPay: картка, Apple Pay, Google Pay. Оплачуючи, ви погоджуєтесь з '}
-              <Link href="/terms" className="text-accent">{en ? 'terms' : 'умовами'}</Link>.
+              {en ? 'We don’t store your photos. Your email is processed according to our ' : 'Фото ми не зберігаємо. Email обробляється згідно з '}
+              <Link href="/privacy" className="text-accent">{en ? 'privacy policy' : 'політикою конфіденційності'}</Link>.
             </p>
+
+            {done && (
+              <div className="mt-6 border border-accent/40 bg-warm-white p-5">
+                <p className="mb-2 text-[0.92rem] text-charcoal">{en ? 'Your card is downloaded ✓' : 'Листівку завантажено ✓'}</p>
+                <p className="mb-3 text-[0.8rem] leading-[1.6] text-mid">
+                  {en ? 'Didn’t start? ' : 'Не почалось завантаження? '}
+                  <a href={done} target="_blank" rel="noopener noreferrer" className="text-accent">{en ? 'Open the image' : 'Відкрийте картинку'}</a>
+                  {en ? ' and press and hold to save it.' : ', затисніть її пальцем і збережіть.'}
+                </p>
+                <p className="text-[0.84rem] leading-[1.6] text-charcoal">
+                  {en ? 'Want it to come alive? We make animated cards and video greetings that say the name out loud. ' : 'Хочете, щоб привітання ожило? Робимо анімовані листівки та відео-привітання, що називають ім’я вголос. '}
+                  <Link href="/contact" className="text-accent">{en ? 'Ask us →' : 'Запитати →'}</Link>
+                </p>
+              </div>
+            )}
           </div>
         </div>
 
@@ -235,11 +242,11 @@ export default function ValentineEditor() {
           <div className="lg:sticky lg:top-[100px]">
             <div ref={boxRef} className="relative w-full overflow-hidden shadow-[0_24px_60px_rgba(34,26,61,0.18)]" style={{ aspectRatio: `${CARD_W} / ${CARD_H}` }}>
               <div style={{ width: CARD_W, height: CARD_H, transform: `scale(${scale})`, transformOrigin: 'top left', position: 'absolute', left: 0, top: 0 }}>
-                <CardArt data={data} watermark />
+                <CardArt data={data} />
               </div>
             </div>
             <p className="mt-3 text-center text-[0.75rem] text-mid">
-              {en ? 'Preview · the final image has no watermark' : 'Перегляд · у готовій картинці водяного знака не буде'}
+              {en ? 'Preview · 1080×1350, perfect for messengers and Instagram' : 'Перегляд · 1080×1350, зручно для месенджерів та Instagram'}
             </p>
           </div>
         </div>

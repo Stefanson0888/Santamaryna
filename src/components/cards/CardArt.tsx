@@ -39,6 +39,16 @@ function Watermark() {
   )
 }
 
+// Маленький підпис бренду в кутку — є на кожній листівці
+const BRAND_COLOR: Record<CardData['design'], string> = { rose: '#F7B6C6', photo: '#B23A5A', night: '#8C9BFF' }
+function BrandMark({ design }: { design: CardData['design'] }) {
+  return (
+    <div style={{ position: 'absolute', right: 44, bottom: 36, display: 'flex', fontFamily: 'Manrope', fontWeight: 600, fontSize: 24, letterSpacing: 2, color: BRAND_COLOR[design], opacity: 0.75 }}>
+      santamaryna.com
+    </div>
+  )
+}
+
 export default function CardArt({ data, watermark }: { data: CardData; watermark?: boolean }) {
   const to = data.to || (data.lang === 'en' ? 'My love' : 'Кохана')
   const wish = data.wish
@@ -118,6 +128,7 @@ export default function CardArt({ data, watermark }: { data: CardData; watermark
   return (
     <div style={{ ...base }}>
       {inner}
+      <BrandMark design={data.design} />
       {watermark && <Watermark />}
     </div>
   )

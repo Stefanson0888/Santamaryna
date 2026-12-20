@@ -152,7 +152,7 @@ export const PRIVACY: Record<'en' | 'ua', LegalDoc> = {
       {
         h: 'Які дані ми збираємо',
         list: [
-          'Ім’я та email — з форми контактів і при замовленні.',
+          'Ім’я та email — з форми контактів, при замовленні та при завантаженні безкоштовної листівки.',
           'Дані для персоналізації: імена, фото, тексти побажань.',
           'Дані про оплату обробляє WayForPay. Ми не отримуємо і не зберігаємо дані вашої картки.',
         ],
@@ -162,6 +162,7 @@ export const PRIVACY: Record<'en' | 'ua', LegalDoc> = {
         list: [
           'Щоб виконати замовлення і надіслати результат.',
           'Щоб відповісти на ваше звернення.',
+          'Щоб надсилати ідеї подарунків і пропозиції — лише якщо ви на це погодились. Відписатися можна будь-коли, написавши нам.',
           'Ми не продаємо і не передаємо ваші дані третім особам, крім сервісів, потрібних для виконання замовлення (оплата, хостинг, email).',
         ],
       },
@@ -186,7 +187,7 @@ export const PRIVACY: Record<'en' | 'ua', LegalDoc> = {
       {
         h: 'What we collect',
         list: [
-          'Name and email — from the contact form and orders.',
+          'Name and email — from the contact form, orders and free card downloads.',
           'Personalization data: names, photos, greeting texts.',
           'Payment data is processed by WayForPay. We never receive or store your card details.',
         ],
@@ -196,6 +197,7 @@ export const PRIVACY: Record<'en' | 'ua', LegalDoc> = {
         list: [
           'To fulfil your order and deliver the result.',
           'To reply to your message.',
+          'To send gift ideas and offers — only if you agreed. You can unsubscribe anytime by writing to us.',
           'We do not sell or share your data with third parties, except services needed to fulfil the order (payments, hosting, email).',
         ],
       },
